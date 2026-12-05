@@ -1,45 +1,366 @@
-{% extends 'base.html' %}
-{% from 'components/ui.html' import alert, input %}
-{% block title %}Screening Â· Mindly{% endblock %}
-{% block page_styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/screening.css') }}">
-{% endblock %}
-{% block page_scripts %}
-<script src="{{ url_for('static', filename='js/screening.js') }}" defer></script>
-{% endblock %}
-{% block content %}
-<h1>Kenali keseharianmu</h1>
-<p>Demo pendidikan. Gunakan profil sintetis sampai tata kelola data nyata disetujui.</p>
-{% if error %}{{ alert(error) }}{% endif %}
-<form action="{{ url_for('screening.submit') }}" method="post" class="card" id="screening-form">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <label class="consent"><input type="checkbox" name="consent" value="true" required>
-    Saya memahami hasil bukan diagnosis dan menyetujui pemrosesan delapan jawaban untuk screening,
-    pencatatan minimal, serta antrean tinjauan konselor. Saya boleh menolak konseling tanpa
-    konsekuensi akademik.</label>
-  <p id="step-label" aria-live="polite">Tiga bagian kuesioner</p>
-  <progress id="progress" max="3" value="1" aria-label="Progres kuesioner"></progress>
-  {% set labels = {
-    'semester': 'Semester berjalan', 'beban_sks': 'Beban SKS', 'ipk': 'IPK terakhir',
-    'jam_tidur': 'Tidur (jam/hari)', 'jam_kerja': 'Kerja paruh waktu (jam/minggu)',
-    'jam_layar': 'Waktu layar (jam/hari)', 'olahraga_per_minggu': 'Olahraga (hari/minggu)',
-    'dukungan_sosial': 'Dukungan sosial (1 sangat rendah, 5 sangat tinggi)'} %}
-  {% for title, names in [
-    ('Informasi akademik', ['semester', 'beban_sks', 'ipk']),
-    ('Gaya hidup', ['jam_tidur', 'jam_kerja', 'jam_layar', 'olahraga_per_minggu']),
-    ('Dukungan sosial dan tinjauan', ['dukungan_sosial'])] %}
-  <fieldset data-step><legend>{{ loop.index }}. {{ title }}</legend>
-    {% for name in names %}
-      {{ input(name, labels[name], features[name][0].__name__, features[name][1], features[name][2]) }}
-    {% endfor %}
-    {% if loop.last %}<p>Tinjau jawaban sebelum mengirim. Gunakan tombol Kembali untuk memperbaiki.</p>
-    <dl id="review"></dl>{% endif %}
-  </fieldset>
-  {% endfor %}
-  <div class="actions">
-    <button type="button" id="previous" class="secondary" hidden>Kembali</button>
-    <button type="button" id="next" hidden>Lanjut</button>
-    <button type="submit" id="submit">Kirim screening</button>
+{% extends "base.html" %} {% block content %}
+<div class="max-w-5xl mx-auto w-full px-4 py-8 flex-1 flex items-center">
+  <div
+    class="w-full bg-cream-50 rounded-3xl shadow-sm border border-cream-200 overflow-hidden grid grid-cols-1 md:grid-cols-12"
+  >
+    <!-- Sidebar Progres 3 Langkah -->
+    <aside
+      class="md:col-span-4 bg-white p-6 sm:p-8 border-b md:border-b-0 md:border-r border-cream-200 flex flex-col justify-between"
+    >
+      <div>
+        <a
+          href="/"
+          class="text-lg font-bold text-ink-800 flex items-center gap-2"
+        >
+          <span class="w-3 h-3 rounded-full bg-sage-500"></span> Mindly
+        </a>
+        <h2 class="text-2xl font-bold mt-6 leading-snug">
+          Cek Kondisi Stresmu
+        </h2>
+        <p class="text-xs text-ink-500 mt-2">
+          Lengkapi 3 langkah singkat berikut untuk melihat hasil analisis.
+        </p>
+
+        <!-- Stepper -->
+        <ol class="mt-8 space-y-6" id="stepper-list">
+          <li class="step-indicator flex items-start gap-3" data-step="1">
+            <span
+              class="step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-terra-400 text-white shrink-0"
+              >1</span
+            >
+            <div>
+              <p class="text-sm font-semibold">Profil & Keseharian</p>
+              <p class="text-xs text-ink-500">
+                Usia, pola tidur, dan aktivitas fisik
+              </p>
+            </div>
+          </li>
+          <li
+            class="step-indicator flex items-start gap-3 opacity-50"
+            data-step="2"
+          >
+            <span
+              class="step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-cream-200 text-ink-800 shrink-0"
+              >2</span
+            >
+            <div>
+              <p class="text-sm font-semibold">Tekanan Akademik</p>
+              <p class="text-xs text-ink-500">
+                Beban studi, tugas, dan dukungan sosial
+              </p>
+            </div>
+          </li>
+          <li
+            class="step-indicator flex items-start gap-3 opacity-50"
+            data-step="3"
+          >
+            <span
+              class="step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-cream-200 text-ink-800 shrink-0"
+              >3</span
+            >
+            <div>
+              <p class="text-sm font-semibold">Kesejahteraan & Kontak</p>
+              <p class="text-xs text-ink-500">
+                Kondisi emosional & opsi tindak lanjut
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <p class="text-[11px] text-ink-500 mt-8">
+        Hasil ini merupakan skrining awal, bukan diagnosis klinis.
+      </p>
+    </aside>
+
+    <!-- Area Form 3 Langkah -->
+    <form
+      id="screening-form"
+      method="POST"
+      action="/predict"
+      novalidate
+      class="md:col-span-8 p-6 sm:p-10 flex flex-col justify-between"
+    >
+      {% if csrf_token %}<input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+      />{% endif %}
+
+      <!-- Alert Validasi Aksesibel -->
+      <div
+        id="form-error"
+        role="alert"
+        aria-live="polite"
+        class="hidden mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"
+      ></div>
+
+      <!-- STEP 1 -->
+      <section class="form-step space-y-6" data-step="1">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <label class="text-base font-bold"
+              >Bagaimana kualitas tidurmu seminggu terakhir?</label
+            >
+            <span
+              class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
+              >01 / 03</span
+            >
+          </div>
+          <div
+            class="grid grid-cols-1 sm:grid-cols-3 gap-3"
+            role="radiogroup"
+            aria-label="Kualitas tidur"
+          >
+            {% for val, title, desc in [('baik', 'Baik', '7–9 jam teratur'),
+            ('cukup', 'Cukup', '5–6 jam / kurang nyenyak'), ('buruk', 'Buruk',
+            '< 5 jam / sering terbangun')] %}
+            <label class="cursor-pointer">
+              <input
+                type="radio"
+                name="sleep_quality"
+                value="{{ val }}"
+                class="peer sr-only"
+                required
+              />
+              <div
+                class="p-4 rounded-2xl bg-white border-2 border-cream-200 peer-checked:border-terra-400 peer-focus-visible:ring-2 peer-focus-visible:ring-terra-400 hover:border-cream-200/80 transition text-center"
+              >
+                <p class="font-bold text-sm">{{ title }}</p>
+                <p class="text-xs text-ink-500 mt-1">{{ desc }}</p>
+              </div>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div>
+          <label for="age_input" class="block text-sm font-bold mb-2"
+            >Usia (Tahun)</label
+          >
+          <input
+            id="age_input"
+            name="age"
+            type="number"
+            min="16"
+            max="60"
+            placeholder="Contoh: 20"
+            required
+            class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+          />
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="form-step hidden space-y-6" data-step="2">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <label class="text-base font-bold"
+              >Seberapa berat beban tugas/kuliah saat ini?</label
+            >
+            <span
+              class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
+              >02 / 03</span
+            >
+          </div>
+          <div
+            class="grid grid-cols-1 sm:grid-cols-3 gap-3"
+            role="radiogroup"
+            aria-label="Beban akademik"
+          >
+            {% for val, title in [('rendah', 'Terkendali'), ('sedang', 'Cukup
+            Padat'), ('tinggi', 'Sangat Berat')] %}
+            <label class="cursor-pointer">
+              <input
+                type="radio"
+                name="academic_load"
+                value="{{ val }}"
+                class="peer sr-only"
+                required
+              />
+              <div
+                class="p-4 rounded-2xl bg-white border-2 border-cream-200 peer-checked:border-terra-400 peer-focus-visible:ring-2 peer-focus-visible:ring-terra-400 transition text-center"
+              >
+                <p class="font-bold text-sm">{{ title }}</p>
+              </div>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="form-step hidden space-y-6" data-step="3">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <label class="text-base font-bold"
+              >Apakah kamu sering merasa cemas atau sulit fokus?</label
+            >
+            <span
+              class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
+              >03 / 03</span
+            >
+          </div>
+          <div
+            class="grid grid-cols-1 sm:grid-cols-3 gap-3"
+            role="radiogroup"
+            aria-label="Frekuensi cemas"
+          >
+            {% for val, title in [('jarang', 'Jarang'), ('kadang',
+            'Kadang-kadang'), ('sering', 'Hampir Setiap Hari')] %}
+            <label class="cursor-pointer">
+              <input
+                type="radio"
+                name="anxiety_freq"
+                value="{{ val }}"
+                class="peer sr-only"
+                required
+              />
+              <div
+                class="p-4 rounded-2xl bg-white border-2 border-cream-200 peer-checked:border-terra-400 peer-focus-visible:ring-2 peer-focus-visible:ring-terra-400 transition text-center"
+              >
+                <p class="font-bold text-sm">{{ title }}</p>
+              </div>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Opt-in Kontak Sukarela (Persiapan AE-04) -->
+        <div class="p-4 rounded-2xl bg-white border border-cream-200 space-y-3">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              id="consent_contact"
+              name="consent_contact"
+              class="mt-1 rounded text-sage-600 focus:ring-sage-500"
+            />
+            <span class="text-xs text-ink-500 leading-relaxed">
+              <strong class="text-ink-800">Opsional:</strong> Saya setuju
+              dihubungi konselor kampus apabila hasil skrining menunjukkan
+              risiko tinggi.
+            </span>
+          </label>
+          <div id="contact_field" class="hidden">
+            <input
+              type="text"
+              name="contact_info"
+              placeholder="Nomor WhatsApp atau Email aktif"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-sage-500"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Navigasi Bawah -->
+      <div
+        class="pt-8 mt-8 border-t border-cream-200 flex items-center justify-between"
+      >
+        <button
+          type="button"
+          id="btn-prev"
+          class="invisible px-5 py-2.5 rounded-full text-sm font-semibold text-ink-500 hover:text-ink-800 transition"
+        >
+          &larr; Kembali
+        </button>
+        <button
+          type="button"
+          id="btn-next"
+          class="px-7 py-3 rounded-full bg-ink-800 hover:bg-ink-800/90 text-white text-sm font-semibold transition"
+        >
+          Lanjut &rarr;
+        </button>
+        <button
+          type="submit"
+          id="btn-submit"
+          class="hidden px-7 py-3 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition"
+        >
+          Lihat Hasil Analisis
+        </button>
+      </div>
+    </form>
   </div>
-</form>
+</div>
+
+<script>
+  const steps = document.querySelectorAll(".form-step");
+  const indicators = document.querySelectorAll(".step-indicator");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnSubmit = document.getElementById("btn-submit");
+  const errorBox = document.getElementById("form-error");
+  const consentCheck = document.getElementById("consent_contact");
+  const contactField = document.getElementById("contact_field");
+  let currentStep = 1;
+
+  consentCheck.addEventListener("change", () => {
+    contactField.classList.toggle("hidden", !consentCheck.checked);
+  });
+
+  function validateStep(stepNum) {
+    errorBox.classList.add("hidden");
+    const activeSection = document.querySelector(
+      `.form-step[data-step="${stepNum}"]`,
+    );
+    const requiredInputs = activeSection.querySelectorAll("input[required]");
+
+    for (const input of requiredInputs) {
+      if (input.type === "radio") {
+        const groupChecked = activeSection.querySelector(
+          `input[name="${input.name}"]:checked`,
+        );
+        if (!groupChecked) {
+          errorBox.textContent =
+            "Silakan pilih salah satu opsi terlebih dahulu sebelum melanjutkan.";
+          errorBox.classList.remove("hidden");
+          return false;
+        }
+      } else if (!input.value.trim() || !input.checkValidity()) {
+        errorBox.textContent =
+          "Pastikan semua kolom pada langkah ini sudah diisi dengan benar.";
+        errorBox.classList.remove("hidden");
+        input.focus();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function updateUI() {
+    steps.forEach((s) =>
+      s.classList.toggle("hidden", Number(s.dataset.step) !== currentStep),
+    );
+    indicators.forEach((ind) => {
+      const s = Number(ind.dataset.step);
+      const dot = ind.querySelector(".step-dot");
+      ind.classList.toggle("opacity-50", s > currentStep);
+      dot.className =
+        s <= currentStep
+          ? "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-terra-400 text-white shrink-0"
+          : "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-cream-200 text-ink-800 shrink-0";
+    });
+
+    btnPrev.classList.toggle("invisible", currentStep === 1);
+    btnNext.classList.toggle("hidden", currentStep === steps.length);
+    btnSubmit.classList.toggle("hidden", currentStep !== steps.length);
+  }
+
+  btnNext.addEventListener("click", () => {
+    if (validateStep(currentStep)) {
+      currentStep++;
+      updateUI();
+    }
+  });
+
+  btnPrev.addEventListener("click", () => {
+    errorBox.classList.add("hidden");
+    if (currentStep > 1) {
+      currentStep--;
+      updateUI();
+    }
+  });
+
+  document.getElementById("screening-form").addEventListener("submit", (e) => {
+    if (!validateStep(currentStep)) e.preventDefault();
+  });
+</script>
 {% endblock %}
