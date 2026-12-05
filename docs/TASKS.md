@@ -1,9 +1,14 @@
 # Backlog per peran
 
-Usulan kartu maksimal satu hari per task; semua **To Do**, kecuali fondasi bootstrap
+Usulan kartu maksimal satu hari per task; awalnya semua **To Do**, kecuali fondasi bootstrap
 yang dicatat terpisah pada implementation-report.md. Tanggal merupakan rencana,
 bukan klaim pekerjaan lampau. Papan: To Do / In Progress / Review / Done.
 Semua anggota menulis kode, commit asli, dokumentasi, logbook, serta materi/bagian presentasi.
+
+Review 6 Desember 2026: kode DE-01/02/03 dari commit ec9c080 dan d86b353 tersedia.
+Perbaikan validator dan pelestarian README beserta tes regresi dilakukan dengan bantuan
+Codex atas instruksi Salman; bukan atribusi tambahan kepada anggota lain.
+Luaran kode/data ditinjau; logbook dan laporan akademik anggota tetap perlu dilengkapi.
 
 | ID | Pemilik | Tenggat WIB | Tugas / acceptance criteria | Dependensi |
 |---|---|---|---|---|

@@ -42,7 +42,7 @@ def _load_frame_if_needed(frame: pd.DataFrame | None = None, csv_path: Path = DE
         return frame.copy()
     if not csv_path.exists():
         raise FileNotFoundError(
-            f"Dataset {csv_path} belum ada. Jalankan dulu .venv\\Scripts\\python.exe data/generate.py."
+            f"Dataset {csv_path} belum ada. Jalankan dulu python -m data.generate."
         )
     return pd.read_csv(csv_path)
 
@@ -112,7 +112,7 @@ def update_data_readme(
     sex_counts = df["jenis_kelamin"].value_counts().to_dict()
 
     lines = [
-        "# Dokumentasi Dataset — Mindly (Klasifikasi Risiko Stres Mahasiswa)",
+        "## Ringkasan EDA otomatis",
         "",
         "## Sumber, Tipe Data, dan Seed",
         "- **Sumber:** Data sintetis kuesioner mahasiswa (`data/generate.py` -> `data/datasets/raw/kuesioner_stres.csv`), tanpa data identitas pribadi (tanpa nama/NIM).",
@@ -137,7 +137,18 @@ def update_data_readme(
     for file_path in generated_files:
         lines.append(f"- `{file_path.as_posix()}`")
 
-    readme_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    start, end = "<!-- mindly-eda:start -->", "<!-- mindly-eda:end -->"
+    summary = start + "\n" + "\n".join(lines) + "\n" + end
+    original = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
+    if start not in original and end not in original:
+        content = original + ("\n\n" if original else "") + summary + "\n"
+    elif original.count(start) == original.count(end) == 1 and original.index(start) < original.index(end):
+        before, _, rest = original.partition(start)
+        _, _, after = rest.partition(end)
+        content = before + summary + after
+    else:
+        raise ValueError("Penanda EDA di README tidak valid; file tidak diubah.")
+    readme_path.write_text(content, encoding="utf-8")
     return readme_path
 
 

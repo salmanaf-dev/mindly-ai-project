@@ -2,6 +2,7 @@ from pathlib import Path
 import uuid
 import numpy as np
 import pandas as pd
+from shared.schemas import validate_features
 
 ROWS = 800
 DATA_SEED = 2
@@ -56,20 +57,6 @@ NUMERIC_BOUNDS = {
 }
 
 
-def _try_shared_validator(frame: pd.DataFrame) -> None:
-    """Panggil validator bersama di folder shared jika tersedia."""
-    try:
-        import shared  # type: ignore
-
-        for fn_name in ("validate_features", "validate_schema", "validate_input"):
-            fn = getattr(shared, fn_name, None)
-            if callable(fn):
-                fn(frame[FEATURE_COLUMNS])
-                return
-    except ImportError:
-        return
-
-
 def validate_dataset(frame: pd.DataFrame) -> pd.DataFrame:
     """Validasi skema, jumlah baris, ID unik, label, rentang fitur, dan bebas identitas."""
     if not isinstance(frame, pd.DataFrame):
@@ -100,7 +87,7 @@ def validate_dataset(frame: pd.DataFrame) -> pd.DataFrame:
     na_mask = frame[EXPECTED_COLUMNS].isna()
     if na_mask.any().any():
         row_idx, col_idx = np.where(na_mask.to_numpy())
-        bad_row = int(frame.index[int(row_idx[0])])
+        bad_row = frame.index[int(row_idx[0])]
         bad_col = EXPECTED_COLUMNS[int(col_idx[0])]
         raise ValueError(
             f"validate_dataset: nilai kosong/NaN pada baris {bad_row}, kolom '{bad_col}'."
@@ -109,14 +96,14 @@ def validate_dataset(frame: pd.DataFrame) -> pd.DataFrame:
     id_series = frame["id_responden"].astype(str)
     empty_ids = id_series.str.strip().eq("")
     if empty_ids.any():
-        bad_row = int(frame.index[empty_ids][0])
+        bad_row = frame.index[empty_ids][0]
         raise ValueError(
             f"validate_dataset: id_responden kosong pada baris {bad_row}, kolom 'id_responden'."
         )
 
     duplicate_ids = id_series.duplicated(keep="first")
     if duplicate_ids.any():
-        bad_row = int(frame.index[duplicate_ids][0])
+        bad_row = frame.index[duplicate_ids][0]
         bad_val = id_series.loc[bad_row]
         raise ValueError(
             f"validate_dataset: id_responden duplikat '{bad_val}' pada baris {bad_row}, kolom 'id_responden'."
@@ -124,7 +111,7 @@ def validate_dataset(frame: pd.DataFrame) -> pd.DataFrame:
 
     invalid_sex = ~frame["jenis_kelamin"].isin(VALID_SEX)
     if invalid_sex.any():
-        bad_row = int(frame.index[invalid_sex][0])
+        bad_row = frame.index[invalid_sex][0]
         bad_val = frame.loc[bad_row, "jenis_kelamin"]
         raise ValueError(
             f"validate_dataset: nilai '{bad_val}' tidak valid pada baris {bad_row}, kolom 'jenis_kelamin' (harus 'L' atau 'P')."
@@ -132,7 +119,7 @@ def validate_dataset(frame: pd.DataFrame) -> pd.DataFrame:
 
     invalid_label = ~frame["risiko_stres"].isin(VALID_LABELS)
     if invalid_label.any():
-        bad_row = int(frame.index[invalid_label][0])
+        bad_row = frame.index[invalid_label][0]
         bad_val = frame.loc[bad_row, "risiko_stres"]
         raise ValueError(
             f"validate_dataset: label '{bad_val}' tidak valid pada baris {bad_row}, kolom 'risiko_stres' (harus 'rendah', 'sedang', atau 'tinggi')."
@@ -142,7 +129,7 @@ def validate_dataset(frame: pd.DataFrame) -> pd.DataFrame:
         numeric_col = pd.to_numeric(frame[col], errors="coerce")
         nan_after_cast = numeric_col.isna() & ~frame[col].isna()
         if nan_after_cast.any():
-            bad_row = int(frame.index[nan_after_cast][0])
+            bad_row = frame.index[nan_after_cast][0]
             bad_val = frame.loc[bad_row, col]
             raise ValueError(
                 f"validate_dataset: nilai non-angka '{bad_val}' pada baris {bad_row}, kolom '{col}'."
@@ -150,13 +137,17 @@ def validate_dataset(frame: pd.DataFrame) -> pd.DataFrame:
 
         out_of_range = (numeric_col < min_val) | (numeric_col > max_val)
         if out_of_range.any():
-            bad_row = int(frame.index[out_of_range][0])
+            bad_row = frame.index[out_of_range][0]
             bad_val = numeric_col.loc[bad_row]
             raise ValueError(
                 f"validate_dataset: nilai {bad_val} di luar rentang [{min_val}, {max_val}] pada baris {bad_row}, kolom '{col}'."
             )
 
-    _try_shared_validator(frame)
+    for index, features in zip(frame.index, frame[FEATURE_COLUMNS].to_dict("records"), strict=True):
+        try:
+            validate_features(features)
+        except ValueError as exc:
+            raise ValueError(f"validate_dataset: baris {index}: {exc}") from exc
     return frame[EXPECTED_COLUMNS].copy()
 
 

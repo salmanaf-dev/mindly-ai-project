@@ -31,19 +31,18 @@ Ikuti [setup](development.md), lalu dari root proyek:
 
 ```powershell
 rtk proxy .venv/Scripts/python.exe -m data.generate
+rtk proxy .venv/Scripts/python.exe -m data.analyze
 rtk proxy .venv/Scripts/python.exe -m pytest tests/test_data.py -q
 ```
 
-Generator masih TODO dan akan menghasilkan `NotImplementedError` sampai DE-01
-selesai. Setelah implementasi, keluaran default berada di
-`data/datasets/raw/kuesioner_stres.csv`. `data.generate.validate_dataset(frame)` dan
-`data.analyze.generate_eda(frame, output_dir="reports/data")` belum memiliki CLI; tambahkan
-pemanggilan dan perintah reproduksi pada `data/README.md` saat menyelesaikan task.
+Generator, validator dan EDA tersedia. Keluaran default generator berada di
+`data/datasets/raw/kuesioner_stres.csv`. EDA membuat grafik di `reports/data/` dan
+memperbarui bagian otomatis README; tulis catatan manual di luar penanda `mindly-eda`.
 
 ## Apa yang harus saya serahkan kepada ketua?
 
 Kode generator/validator/EDA, CSV sintetis lewat media tim yang disepakati,
 checksum, laporan validasi, grafik aktual dan README/kamus data terbaru.
-CSV diabaikan Git; sertakan lokasi penyerahan. Beri Firdaus data tervalidasi dan
+CSV sintetis yang ditinjau sudah dilacak Git; jangan unggah data nyata. Beri Firdaus data tervalidasi dan
 skema yang sama. Sertakan task ID, perubahan, bukti eksekusi, kendala dan logbook;
 jangan unggah identitas atau data responden nyata.

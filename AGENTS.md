@@ -49,6 +49,8 @@ Linux uses .venv/bin/python. Edit app/static/css/global.css directly; no asset b
 No Node.js/npm/Tailwind dependencies. Flask serves native CSS and JavaScript.
 No RTK installed on another machine: native equivalent allowed; not runtime dependency.
 Python PEP8/Ruff, small functions, parameterized SQL, safe exceptions, tested dependency pins.
+Ruff import sorting and E501 line length are not enforced; formatter is optional locally,
+not a CI or merge requirement. Preserve team formatting unless changes are requested.
 No training/network on import. No destructive DB initialization. Env files not auto-loaded.
 Every unfinished task needs TODO ID, owner and acceptance criteria; no empty passing tests.
 

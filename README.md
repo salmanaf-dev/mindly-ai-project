@@ -68,8 +68,9 @@ Panduan anggota: [Salman](docs/guides/project-manager.md),
 - [Owned backlog](docs/TASKS.md), [experiment plan](docs/ARCHITECTURE.md),
   [ethics/consent](docs/ETHICS.md), [model card](reports/model/model_card.md)
 
-Generator800 seed2, four required models, CV5, improvements, final evaluation, fairness and
-browser testing remain explicit owned TODOs. No scores or academic approvals fabricated.
+Dataset800 seed2, validator and EDA are implemented and covered by regression tests.
+Four required models, CV5, improvements, final evaluation, fairness and browser testing
+remain explicit owned TODOs. No scores or academic approvals fabricated.
 Final submission12 December2026 23:59WIB; presentation14 December. L1–L7, report Abstract+Ch1–6,
 >=8 verified APA references, slide8–12, video1–2min and tagv1.0 remain required.
 Every member contributes code, actual commits, docs, logbook and presentation.
