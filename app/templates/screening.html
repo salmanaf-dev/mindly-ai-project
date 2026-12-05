@@ -1,4 +1,7 @@
-{% extends "base.html" %} {% block content %}
+{% extends "base.html" %}
+{% block title %}Skrining Stres — Mindly{% endblock %}
+
+{% block content %}
 <div class="max-w-5xl mx-auto w-full px-4 py-8 flex-1 flex items-center">
   <div
     class="w-full bg-cream-50 rounded-3xl shadow-sm border border-cream-200 overflow-hidden grid grid-cols-1 md:grid-cols-12"
@@ -18,7 +21,8 @@
           Cek Kondisi Stresmu
         </h2>
         <p class="text-xs text-ink-500 mt-2">
-          Lengkapi 3 langkah singkat berikut untuk melihat hasil analisis.
+          Lengkapi 8 indikator akademik dan keseharian berikut dalam 3 langkah
+          singkat.
         </p>
 
         <!-- Stepper -->
@@ -29,10 +33,8 @@
               >1</span
             >
             <div>
-              <p class="text-sm font-semibold">Profil & Keseharian</p>
-              <p class="text-xs text-ink-500">
-                Usia, pola tidur, dan aktivitas fisik
-              </p>
+              <p class="text-sm font-semibold">Profil Akademik</p>
+              <p class="text-xs text-ink-500">Semester, beban SKS, dan IPK</p>
             </div>
           </li>
           <li
@@ -44,9 +46,9 @@
               >2</span
             >
             <div>
-              <p class="text-sm font-semibold">Tekanan Akademik</p>
+              <p class="text-sm font-semibold">Pola Tidur & Fisik</p>
               <p class="text-xs text-ink-500">
-                Beban studi, tugas, dan dukungan sosial
+                Durasi tidur, layar, dan olahraga
               </p>
             </div>
           </li>
@@ -59,16 +61,17 @@
               >3</span
             >
             <div>
-              <p class="text-sm font-semibold">Kesejahteraan & Kontak</p>
+              <p class="text-sm font-semibold">Aktivitas & Persetujuan</p>
               <p class="text-xs text-ink-500">
-                Kondisi emosional & opsi tindak lanjut
+                Jam kerja, dukungan sosial & izin
               </p>
             </div>
           </li>
         </ol>
       </div>
       <p class="text-[11px] text-ink-500 mt-8">
-        Hasil ini merupakan skrining awal, bukan diagnosis klinis.
+        Jangan masukkan nama, NIM, atau identitas pribadi. Hasil ini bukan
+        diagnosis klinis.
       </p>
     </aside>
 
@@ -76,192 +79,284 @@
     <form
       id="screening-form"
       method="POST"
-      action="/predict"
+      action="{{ url_for('screening.submit') }}"
       novalidate
       class="md:col-span-8 p-6 sm:p-10 flex flex-col justify-between"
     >
-      {% if csrf_token %}<input
-        type="hidden"
-        name="csrf_token"
-        value="{{ csrf_token() }}"
-      />{% endif %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
 
-      <!-- Alert Validasi Aksesibel -->
+      <!-- Alert Error dari Server maupun Validasi Client -->
       <div
         id="form-error"
         role="alert"
         aria-live="polite"
-        class="hidden mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"
-      ></div>
+        class="{% if not error %}hidden {% endif %}mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"
+      >
+        {{ error or '' }}
+      </div>
 
-      <!-- STEP 1 -->
-      <section class="form-step space-y-6" data-step="1">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <label class="text-base font-bold"
-              >Bagaimana kualitas tidurmu seminggu terakhir?</label
-            >
-            <span
-              class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
-              >01 / 03</span
-            >
-          </div>
-          <div
-            class="grid grid-cols-1 sm:grid-cols-3 gap-3"
-            role="radiogroup"
-            aria-label="Kualitas tidur"
+      <!-- STEP 1: Profil Akademik -->
+      <section class="form-step space-y-5" data-step="1">
+        <div
+          class="flex items-center justify-between border-b border-cream-200 pb-3"
+        >
+          <h3 class="text-base font-bold">Profil Akademik</h3>
+          <span
+            class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
+            >01 / 03</span
           >
-            {% for val, title, desc in [('baik', 'Baik', '7–9 jam teratur'),
-            ('cukup', 'Cukup', '5–6 jam / kurang nyenyak'), ('buruk', 'Buruk',
-            '< 5 jam / sering terbangun')] %}
-            <label class="cursor-pointer">
-              <input
-                type="radio"
-                name="sleep_quality"
-                value="{{ val }}"
-                class="peer sr-only"
-                required
-              />
-              <div
-                class="p-4 rounded-2xl bg-white border-2 border-cream-200 peer-checked:border-terra-400 peer-focus-visible:ring-2 peer-focus-visible:ring-terra-400 hover:border-cream-200/80 transition text-center"
-              >
-                <p class="font-bold text-sm">{{ title }}</p>
-                <p class="text-xs text-ink-500 mt-1">{{ desc }}</p>
-              </div>
-            </label>
-            {% endfor %}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="semester" class="block text-sm font-bold mb-1.5"
+              >Semester Saat Ini</label
+            >
+            <input
+              id="semester"
+              name="semester"
+              type="number"
+              step="1"
+              min="1"
+              max="8"
+              placeholder="1 – 8"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+            />
+            <p class="text-[11px] text-ink-500 mt-1">
+              Bilangan bulat antara 1 sampai 8.
+            </p>
+          </div>
+
+          <div>
+            <label for="beban_sks" class="block text-sm font-bold mb-1.5"
+              >Beban SKS</label
+            >
+            <input
+              id="beban_sks"
+              name="beban_sks"
+              type="number"
+              step="1"
+              min="12"
+              max="24"
+              placeholder="12 – 24"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+            />
+            <p class="text-[11px] text-ink-500 mt-1">
+              Total SKS semester ini (12–24).
+            </p>
           </div>
         </div>
 
         <div>
-          <label for="age_input" class="block text-sm font-bold mb-2"
-            >Usia (Tahun)</label
+          <label for="ipk" class="block text-sm font-bold mb-1.5"
+            >Indeks Prestasi Kumulatif (IPK)</label
           >
           <input
-            id="age_input"
-            name="age"
+            id="ipk"
+            name="ipk"
             type="number"
-            min="16"
-            max="60"
-            placeholder="Contoh: 20"
+            step="0.01"
+            min="1.5"
+            max="4.0"
+            placeholder="Contoh: 3.45"
             required
             class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
           />
+          <p class="text-[11px] text-ink-500 mt-1">
+            Rentang nilai yang didukung: 1.50 – 4.00.
+          </p>
         </div>
       </section>
 
-      <!-- STEP 2 -->
-      <section class="form-step hidden space-y-6" data-step="2">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <label class="text-base font-bold"
-              >Seberapa berat beban tugas/kuliah saat ini?</label
-            >
-            <span
-              class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
-              >02 / 03</span
-            >
-          </div>
-          <div
-            class="grid grid-cols-1 sm:grid-cols-3 gap-3"
-            role="radiogroup"
-            aria-label="Beban akademik"
+      <!-- STEP 2: Pola Tidur & Gaya Hidup -->
+      <section class="form-step hidden space-y-5" data-step="2">
+        <div
+          class="flex items-center justify-between border-b border-cream-200 pb-3"
+        >
+          <h3 class="text-base font-bold">Pola Tidur & Keseharian</h3>
+          <span
+            class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
+            >02 / 03</span
           >
-            {% for val, title in [('rendah', 'Terkendali'), ('sedang', 'Cukup
-            Padat'), ('tinggi', 'Sangat Berat')] %}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="jam_tidur" class="block text-sm font-bold mb-1.5"
+              >Rata-rata Jam Tidur / Hari</label
+            >
+            <input
+              id="jam_tidur"
+              name="jam_tidur"
+              type="number"
+              step="0.5"
+              min="3"
+              max="10"
+              placeholder="3 – 10 jam"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+            />
+            <p class="text-[11px] text-ink-500 mt-1">
+              Rentang 3 hingga 10 jam per hari.
+            </p>
+          </div>
+
+          <div>
+            <label for="jam_layar" class="block text-sm font-bold mb-1.5"
+              >Durasi Layar / Hari (Jam)</label
+            >
+            <input
+              id="jam_layar"
+              name="jam_layar"
+              type="number"
+              step="0.5"
+              min="1"
+              max="16"
+              placeholder="1 – 16 jam"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+            />
+            <p class="text-[11px] text-ink-500 mt-1">
+              Total waktu menatap layar (1–16 jam).
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <label
+            for="olahraga_per_minggu"
+            class="block text-sm font-bold mb-1.5"
+            >Frekuensi Olahraga per Minggu</label
+          >
+          <input
+            id="olahraga_per_minggu"
+            name="olahraga_per_minggu"
+            type="number"
+            step="1"
+            min="0"
+            max="5"
+            placeholder="0 – 5 kali"
+            required
+            class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+          />
+          <p class="text-[11px] text-ink-500 mt-1">
+            Jumlah sesi olahraga dalam seminggu (0–5 kali).
+          </p>
+        </div>
+      </section>
+
+      <!-- STEP 3: Aktivitas Tambahan, Dukungan & Persetujuan -->
+      <section class="form-step hidden space-y-5" data-step="3">
+        <div
+          class="flex items-center justify-between border-b border-cream-200 pb-3"
+        >
+          <h3 class="text-base font-bold">Aktivitas & Dukungan Sosial</h3>
+          <span
+            class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
+            >03 / 03</span
+          >
+        </div>
+
+        <div>
+          <label for="jam_kerja" class="block text-sm font-bold mb-1.5"
+            >Jam Kerja / Organisasi per Minggu</label
+          >
+          <input
+            id="jam_kerja"
+            name="jam_kerja"
+            type="number"
+            step="1"
+            min="0"
+            max="24"
+            placeholder="0 – 24 jam"
+            required
+            class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+          />
+          <p class="text-[11px] text-ink-500 mt-1">
+            Isi 0 jika tidak bekerja paruh waktu (0–24).
+          </p>
+        </div>
+
+        <div>
+          <span id="label-dukungan" class="block text-sm font-bold mb-1">
+            Tingkat Dukungan Sosial
+          </span>
+          <p class="text-[11px] text-ink-500 mb-2.5 leading-relaxed">
+            Seberapa besar bantuan emosional, perhatian, atau tempat bercerita
+            yang kamu rasakan dari keluarga, teman, atau orang terdekat saat
+            menghadapi masalah.
+          </p>
+          <div
+            class="grid grid-cols-2 sm:grid-cols-5 gap-2"
+            role="radiogroup"
+            aria-labelledby="label-dukungan"
+          >
+            {% for val, ket in [(1, 'Sangat Rendah'), (2, 'Rendah'), (3, 'Cukup'), (4, 'Baik'), (5, 'Sangat Baik')] %}
             <label class="cursor-pointer">
               <input
                 type="radio"
-                name="academic_load"
+                name="dukungan_sosial"
                 value="{{ val }}"
                 class="peer sr-only"
                 required
               />
               <div
-                class="p-4 rounded-2xl bg-white border-2 border-cream-200 peer-checked:border-terra-400 peer-focus-visible:ring-2 peer-focus-visible:ring-terra-400 transition text-center"
+                class="p-3 rounded-2xl bg-white border-2 border-cream-200 peer-checked:border-terra-400 peer-checked:bg-cream-50 peer-focus-visible:ring-2 peer-focus-visible:ring-terra-400 transition text-center"
               >
-                <p class="font-bold text-sm">{{ title }}</p>
-              </div>
-            </label>
-            {% endfor %}
-          </div>
-        </div>
-      </section>
-
-      <!-- STEP 3 -->
-      <section class="form-step hidden space-y-6" data-step="3">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <label class="text-base font-bold"
-              >Apakah kamu sering merasa cemas atau sulit fokus?</label
-            >
-            <span
-              class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
-              >03 / 03</span
-            >
-          </div>
-          <div
-            class="grid grid-cols-1 sm:grid-cols-3 gap-3"
-            role="radiogroup"
-            aria-label="Frekuensi cemas"
-          >
-            {% for val, title in [('jarang', 'Jarang'), ('kadang',
-            'Kadang-kadang'), ('sering', 'Hampir Setiap Hari')] %}
-            <label class="cursor-pointer">
-              <input
-                type="radio"
-                name="anxiety_freq"
-                value="{{ val }}"
-                class="peer sr-only"
-                required
-              />
-              <div
-                class="p-4 rounded-2xl bg-white border-2 border-cream-200 peer-checked:border-terra-400 peer-focus-visible:ring-2 peer-focus-visible:ring-terra-400 transition text-center"
-              >
-                <p class="font-bold text-sm">{{ title }}</p>
+                <p class="font-bold text-base">{{ val }}</p>
+                <p class="text-[10px] text-ink-500 mt-0.5 leading-tight">
+                  {{ ket }}
+                </p>
               </div>
             </label>
             {% endfor %}
           </div>
         </div>
 
-        <!-- Opt-in Kontak Sukarela (Persiapan AE-04) -->
-        <div class="p-4 rounded-2xl bg-white border border-cream-200 space-y-3">
+        <!-- Persetujuan Eksplisit (Wajib sesuai shared/schemas.py) -->
+        <div class="p-4 rounded-2xl bg-white border border-cream-200">
           <label class="flex items-start gap-3 cursor-pointer">
             <input
               type="checkbox"
-              id="consent_contact"
-              name="consent_contact"
+              id="consent"
+              name="consent"
+              value="true"
+              required
               class="mt-1 rounded text-sage-600 focus:ring-sage-500"
             />
             <span class="text-xs text-ink-500 leading-relaxed">
-              <strong class="text-ink-800">Opsional:</strong> Saya setuju
-              dihubungi konselor kampus apabila hasil skrining menunjukkan
-              risiko tinggi.
+              <strong class="text-ink-800"
+                >Persetujuan Sukarela (Wajib):</strong
+              >
+              Saya memahami bahwa Mindly bukan alat diagnosis klinis dan
+              menyetujui pemrosesan 8 isian anonim ini untuk skrining awal.
             </span>
           </label>
-          <div id="contact_field" class="hidden">
-            <input
-              type="text"
-              name="contact_info"
-              placeholder="Nomor WhatsApp atau Email aktif"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-sage-500"
-            />
-          </div>
         </div>
       </section>
 
       <!-- Navigasi Bawah -->
       <div
-        class="pt-8 mt-8 border-t border-cream-200 flex items-center justify-between"
+        class="pt-8 mt-8 border-t border-cream-200 flex items-center justify-between gap-3"
       >
-        <button
-          type="button"
-          id="btn-prev"
-          class="invisible px-5 py-2.5 rounded-full text-sm font-semibold text-ink-500 hover:text-ink-800 transition"
-        >
-          &larr; Kembali
-        </button>
+        <div class="flex items-center">
+          <a
+            href="{{ url_for('public.index') }}"
+            id="btn-home"
+            class="px-6 py-3 rounded-full border border-cream-200 bg-white hover:bg-cream-200/70 text-ink-800 text-sm font-semibold transition"
+          >
+            &larr; Beranda
+          </a>
+          <button
+            type="button"
+            id="btn-prev"
+            class="hidden px-6 py-3 rounded-full border border-cream-200 bg-white hover:bg-cream-200/70 text-ink-800 text-sm font-semibold transition"
+          >
+            &larr; Kembali
+          </button>
+        </div>
         <button
           type="button"
           id="btn-next"
@@ -281,86 +376,5 @@
   </div>
 </div>
 
-<script>
-  const steps = document.querySelectorAll(".form-step");
-  const indicators = document.querySelectorAll(".step-indicator");
-  const btnPrev = document.getElementById("btn-prev");
-  const btnNext = document.getElementById("btn-next");
-  const btnSubmit = document.getElementById("btn-submit");
-  const errorBox = document.getElementById("form-error");
-  const consentCheck = document.getElementById("consent_contact");
-  const contactField = document.getElementById("contact_field");
-  let currentStep = 1;
-
-  consentCheck.addEventListener("change", () => {
-    contactField.classList.toggle("hidden", !consentCheck.checked);
-  });
-
-  function validateStep(stepNum) {
-    errorBox.classList.add("hidden");
-    const activeSection = document.querySelector(
-      `.form-step[data-step="${stepNum}"]`,
-    );
-    const requiredInputs = activeSection.querySelectorAll("input[required]");
-
-    for (const input of requiredInputs) {
-      if (input.type === "radio") {
-        const groupChecked = activeSection.querySelector(
-          `input[name="${input.name}"]:checked`,
-        );
-        if (!groupChecked) {
-          errorBox.textContent =
-            "Silakan pilih salah satu opsi terlebih dahulu sebelum melanjutkan.";
-          errorBox.classList.remove("hidden");
-          return false;
-        }
-      } else if (!input.value.trim() || !input.checkValidity()) {
-        errorBox.textContent =
-          "Pastikan semua kolom pada langkah ini sudah diisi dengan benar.";
-        errorBox.classList.remove("hidden");
-        input.focus();
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function updateUI() {
-    steps.forEach((s) =>
-      s.classList.toggle("hidden", Number(s.dataset.step) !== currentStep),
-    );
-    indicators.forEach((ind) => {
-      const s = Number(ind.dataset.step);
-      const dot = ind.querySelector(".step-dot");
-      ind.classList.toggle("opacity-50", s > currentStep);
-      dot.className =
-        s <= currentStep
-          ? "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-terra-400 text-white shrink-0"
-          : "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-cream-200 text-ink-800 shrink-0";
-    });
-
-    btnPrev.classList.toggle("invisible", currentStep === 1);
-    btnNext.classList.toggle("hidden", currentStep === steps.length);
-    btnSubmit.classList.toggle("hidden", currentStep !== steps.length);
-  }
-
-  btnNext.addEventListener("click", () => {
-    if (validateStep(currentStep)) {
-      currentStep++;
-      updateUI();
-    }
-  });
-
-  btnPrev.addEventListener("click", () => {
-    errorBox.classList.add("hidden");
-    if (currentStep > 1) {
-      currentStep--;
-      updateUI();
-    }
-  });
-
-  document.getElementById("screening-form").addEventListener("submit", (e) => {
-    if (!validateStep(currentStep)) e.preventDefault();
-  });
-</script>
+<script src="{{ url_for('static', filename='js/screening.js') }}"></script>
 {% endblock %}

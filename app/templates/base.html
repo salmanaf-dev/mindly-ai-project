@@ -1,29 +1,17 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}Mindly — Better Mind, Better Life{% endblock %}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
-          colors: {
-            cream: { 50: '#FBF9F6', 100: '#F5F2EB', 200: '#EBE5D8' },
-            sage: { 500: '#6E8E5E', 600: '#557247', 700: '#3F5834' },
-            terra: { 400: '#E0926B', 500: '#CC7850' },
-            ink: { 800: '#272622', 500: '#6D6A61' }
-          }
-        }
-      }
-    }
-  </script>
-</head>
-<body class="bg-cream-100 text-ink-800 font-sans antialiased min-h-screen flex flex-col">
-  {% block content %}{% endblock %}
-</body>
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}Mindly — Better Mind, Better Life{% endblock %}
+    </title>
+    <script src="{{ url_for('static', filename='js/tailwind.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/tailwind-config.js') }}"></script>
+  </head>
+  <body
+    class="bg-cream-100 text-ink-800 font-sans antialiased min-h-screen flex flex-col"
+  >
+    {% block content %}{% endblock %}
+  </body>
 </html>
