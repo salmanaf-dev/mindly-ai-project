@@ -1,5 +1,16 @@
 # Arsitektur saat ini
 
+Review CI 6 Desember 2026: sesuai permintaan pengguna, Ruff I (urutan import)
+dan E501 (panjang baris) tidak diwajibkan. Pemeriksaan formatter di CI dihapus
+agar tidak memaksakan pemecahan baris; formatter tetap alat opsional lokal.
+Pemecahan baris kosmetik pada kode tim dibatalkan; lint lain, tes dan smoke test tetap wajib.
+Perbaikan DE-02/DE-03 diotorisasi pengguna: validator dataset memakai
+shared.schemas.validate_features agar kontrak integer/bool/rentang sama dengan aplikasi.
+EDA hanya mengganti bagian bertanda mindly-eda di README; bagian manual dipertahankan,
+penanda rusak ditolak sebelum menulis. Tes regresi milik QA memverifikasi kedua bug.
+Dependensi lintas pemilik: data (Annisa), kontrak shared (Salman, tanpa perubahan),
+tes (Najla); tidak mengubah formula/RNG, fitur, label, model atau privasi.
+
 Satu Flask di app/: routes, services, database.py, templates dan static.
 ai/ml/models.py memuat factory dan ekspor; train.py memuat CV/perbandingan/pelatihan;
 improve.py memuat tuning/threshold; evaluate.py memuat evaluasi/error/fairness;
@@ -10,7 +21,7 @@ embedding/vector store di retriever.py. Seluruh kemampuan sebelumnya dipertahank
 
 Setup: python run.py --setup. Server: python run.py. Smoke: python run.py --smoke-test.
 Indeks pengetahuan: python -m ai.rag.ingest (flag RAG dan dokumen reviewed diperlukan).
-Model/dataset belum tersedia; tugas eksperimen tetap TODO, bukan hasil jadi.
+Dataset sintetis tersedia; model belum tersedia dan tugas eksperimen tetap TODO.
 Halaman /chatbot hanya menjelaskan status fondasi; tidak menerima percakapan eksternal.
 CSS halaman berisi aturan aktual; JavaScript hanya dibuat untuk perilaku yang digunakan.
 Tidak ada file chatbot.js/prioritas.js kosong atau artefak model palsu.
