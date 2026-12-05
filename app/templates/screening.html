@@ -1,7 +1,10 @@
-{% extends "base.html" %}
-{% block title %}Skrining Stres — Mindly{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% block title %}Skrining Stres — Mindly{% endblock %}
+{% block page_styles %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/screening.css') }}"
+/>
+{% endblock %} {% block content %}
 <div class="max-w-5xl mx-auto w-full px-4 py-8 flex-1 flex items-center">
   <div
     class="w-full bg-cream-50 rounded-3xl shadow-sm border border-cream-200 overflow-hidden grid grid-cols-1 md:grid-cols-12"
@@ -293,7 +296,8 @@
             role="radiogroup"
             aria-labelledby="label-dukungan"
           >
-            {% for val, ket in [(1, 'Sangat Rendah'), (2, 'Rendah'), (3, 'Cukup'), (4, 'Baik'), (5, 'Sangat Baik')] %}
+            {% for val, ket in [(1, 'Sangat Rendah'), (2, 'Rendah'), (3,
+            'Cukup'), (4, 'Baik'), (5, 'Sangat Baik')] %}
             <label class="cursor-pointer">
               <input
                 type="radio"

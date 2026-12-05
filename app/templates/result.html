@@ -1,6 +1,4 @@
-{% extends "base.html" %}
-{% block title %}Hasil Skrining — Mindly{% endblock %}
-
+{% extends "base.html" %} {% block title %}Hasil Skrining — Mindly{% endblock %}
 {% block content %}
 <div class="max-w-2xl mx-auto w-full px-4 py-10 flex-1 flex items-center">
   <article
@@ -11,13 +9,10 @@
       <p class="text-xs font-semibold text-ink-500 uppercase tracking-wider">
         Hasil Pribadi &middot; {{ result.model_version }}
       </p>
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink-800">
-        Indikasi Risiko
-        <span
-          class="{% if result.category == 'tinggi' %} text-terra-500 {% elif result.category == 'sedang' %} text-amber-600 {% else %} text-sage-600 {% endif %}"
-        >
-          {{ result.category|capitalize }}
-        </span>
+      <h1
+        class="text-2xl sm:text-3xl font-bold tracking-tight {% if result.category == 'tinggi' %}text-terra-500{% elif result.category == 'sedang' %}text-amber-600{% else %}text-sage-600{% endif %}"
+      >
+        Indikasi risiko {{ result.category }}
       </h1>
       <p class="text-sm text-ink-800 leading-relaxed pt-1">
         {{ result.referral_message }}
@@ -34,7 +29,9 @@
         <div class="space-y-1">
           <div class="flex items-center justify-between text-xs font-semibold">
             <dt class="text-ink-800">{{ label|capitalize }}</dt>
-            <dd class="text-ink-500">{{ '%.1f'|format(probability * 100) }}%</dd>
+            <dd class="text-ink-500">
+              {{ '%.1f'|format(probability * 100) }}%
+            </dd>
           </div>
           <progress
             value="{{ '%.1f'|format(probability * 100) }}"
@@ -49,16 +46,21 @@
     </div>
 
     <!-- Informasi Kontak & Etika -->
-    <div class="p-4 rounded-2xl bg-white border border-cream-200 space-y-2 text-xs text-ink-500 leading-relaxed">
+    <div
+      class="p-4 rounded-2xl bg-white border border-cream-200 space-y-2 text-xs text-ink-500 leading-relaxed"
+    >
       <p>
         <strong class="text-ink-800">Kontak Konseling:</strong>
-        {{ contact or 'Belum dikonfigurasi. Tanyakan layanan yang tersedia kepada pihak kampus.' }}
+        {{ contact or 'Belum dikonfigurasi. Tanyakan layanan yang tersedia
+        kepada pihak kampus.' }}
       </p>
       <p>
-        Tawaran konseling boleh ditolak tanpa konsekuensi akademik. Hasil memerlukan tinjauan konselor.
+        Tawaran konseling boleh ditolak tanpa konsekuensi akademik. Hasil perlu
+        tinjauan konselor.
       </p>
       <p class="text-[11px] pt-1 border-t border-cream-200">
-        {{ result.disclaimer }} Model berbasis data sintetis belum tervalidasi klinis.
+        {{ result.disclaimer }} Model berbasis data sintetis belum tervalidasi
+        klinis.
       </p>
     </div>
 

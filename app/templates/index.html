@@ -1,5 +1,10 @@
 {% extends "base.html" %} {% block title %}Mindly — Asesmen & Dukungan Stres
-Mahasiswa{% endblock %} {% block content %}
+Mahasiswa{% endblock %} {% block page_styles %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/home.css') }}"
+/>
+{% endblock %} {% block content %}
 <!-- Sticky Navbar -->
 <header
   class="sticky top-0 z-50 w-full bg-cream-100/90 backdrop-blur-md border-b border-cream-200/70"
