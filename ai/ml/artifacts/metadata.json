@@ -1,0 +1,93 @@
+{
+  "model_name": "Logistic Regression",
+  "model_version": "me06-final-logreg-c1.0-balanced-argmax",
+  "training_dataset_type": "synthetic",
+  "experiment_reference": "ME-01-ME-02-2026-12-06; ME-03-2026-12-06; ME-04-2026-12-06; ME-06-2026-12-06",
+  "feature_names": [
+    "semester",
+    "beban_sks",
+    "jam_tidur",
+    "jam_kerja",
+    "jam_layar",
+    "olahraga_per_minggu",
+    "dukungan_sosial",
+    "ipk"
+  ],
+  "class_labels": [
+    "rendah",
+    "sedang",
+    "tinggi"
+  ],
+  "high_risk_threshold": 1.0,
+  "sklearn_version": "1.9.1",
+  "training_data_sha256": "30f6cf1cb08fcb0a47becf2e5a65dd8c74d29e4f53c7dc2b03664729a4165883",
+  "training_rows": 640,
+  "training_seed": 42,
+  "dataset_seed": 2,
+  "split_random_state": 42,
+  "split_test_size": 0.2,
+  "cv_folds": 5,
+  "cv_random_state": 42,
+  "selection_status": "final candidate frozen before ME-06; holdout was used for final evaluation only, not tuning or model selection",
+  "threshold_policy": "final prediction strategy is argmax with high_risk_threshold=1.0; threshold 0.35 remains exploratory and was not used for final evaluation",
+  "model_config": {
+    "estimator_class": "Pipeline",
+    "steps": [
+      {
+        "name": "standardscaler",
+        "class": "StandardScaler",
+        "parameters": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        }
+      },
+      {
+        "name": "logisticregression",
+        "class": "LogisticRegression",
+        "parameters": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "dual": false,
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "l1_ratio": 0.0,
+          "max_iter": 1000,
+          "n_jobs": null,
+          "penalty": "deprecated",
+          "random_state": null,
+          "solver": "lbfgs",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        }
+      }
+    ]
+  },
+  "preprocessing": [
+    {
+      "step": "standardscaler",
+      "class": "StandardScaler"
+    }
+  ],
+  "holdout_usage": "training indices only; non-training CSV rows were skipped before parsing feature/label columns",
+  "model_sha256": "608045250a91dc515f45edb6e4dbb91f7f40e2103ac0cc7abbb5622fb6c4e769",
+  "export_verification": {
+    "status": "passed",
+    "fixture_type": "fixed synthetic feature rows; no respondents or holdout",
+    "fixture_rows": 3,
+    "predictions_equal": true,
+    "probabilities_equal": true,
+    "probability_rtol": 1e-12,
+    "probability_atol": 1e-12,
+    "max_probability_abs_difference": 0.0,
+    "class_order_equal": true
+  },
+  "evaluated_model_version": "me05-provisional-cv-candidate",
+  "selected_model": "LogReg",
+  "selection_frozen_before_holdout": true,
+  "final_evaluation_reference": {
+    "run": "reports/model/experiments/hasil_evaluasi_final_run.json",
+    "results": "reports/model/experiments/hasil_evaluasi_final.json"
+  }
+}

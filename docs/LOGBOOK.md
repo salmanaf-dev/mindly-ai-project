@@ -88,7 +88,7 @@ Bootstrap dibantu AI bukan bukti kontribusi individu. Isi hanya pekerjaan nyata 
 - Metadata mencatat delapan fitur dan urutannya, `classes_`, konfigurasi dan preprocessing, seed, split/CV, jumlah baris, fingerprint, referensi eksperimen, threshold dan status kandidat, serta SHA-256 model. Tiga fixture sintetis menghasilkan label dan urutan kelas yang sama setelah reload; probabilitas sama pada toleransi `rtol/atol=1e-12`, dengan selisih maksimum `0.0`. Loader `predict.py` memeriksa checksum jika metadata menyediakannya.
 - Model card diperbarui untuk menjelaskan tujuan penggunaan, batas bukan diagnosis/keputusan akademik, data sintetis, hasil CV ME-02/03, trade-off threshold ME-04, bias seleksi OOF, risiko kesalahan, tinjauan konselor, dan status holdout yang saat itu belum dievaluasi. Tidak ada klaim klinis, fairness, atau hasil final.
 - **Tes:** tujuh tes ekspor/parity/rollback/metadata/model card — **7 passed**; `tests/test_model.py` dan `tests/test_data.py` — **62 passed**. `git diff --check` diperiksa setelah dokumentasi diperbarui. **Status: selesai dan kompatibel dengan loader/inferensi.** Kandidat final masih menunggu ME-06.
-- **File:** diubah `ai/ml/models.py`, `ai/ml/predict.py`, `tests/test_model.py`, `reports/model/model_card.md`, dan `docs/LOGBOOK.md`; dibuat artefak lokal yang diabaikan Git `ai/ml/artifacts/model.joblib` dan `metadata.json`.
+- **File:** diubah `ai/ml/models.py`, `ai/ml/predict.py`, `tests/test_model.py`, `reports/model/model_card.md`, dan `docs/LOGBOOK.md`; artefak tepercaya `ai/ml/artifacts/model.joblib` dan `metadata.json` tersedia untuk dipakai bersama tim.
 
 ## ME-06 — evaluasi final holdout satu kali
 
