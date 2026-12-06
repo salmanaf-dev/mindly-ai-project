@@ -2,10 +2,6 @@
 
 > **Status Dokumen:** Draf Kerja QA & Ethics (`v0.2` — 6 Desember 2026)  
 > **Penanggung Jawab:** QA & Ethics Officer (Najla Mutiara Thamrin) — Kelompok 2, S1 Informatika, Fakultas Teknik Universitas Negeri Padang  
-> **Dokumen & Bukti Terkait:**
-> * Draf Model Card: [`reports/model/model_card.md`](../reports/model/model_card.md)
-> * Bukti Pengujian, 6 Skenario & Checklist Serahan (`QA-03`, `QA-04`): [`reports/testing/`](../reports/testing/) (tangkapan layar di [`reports/testing/screenshots/`](../reports/testing/screenshots/))
-> * Review Etika, *k-anonymity* & Audit Fairness (`QA-01`, `QA-02`): [`reports/ethics/`](../reports/ethics/)  
 > **Batasan Utama:** Sistem ini adalah alat bantu *screening* awal untuk memprioritaskan tawaran layanan konseling, **bukan alat diagnosis medis maupun psikologis**. Model saat ini dilatih dan diuji menggunakan 800 data sintetis (`DATA_SEED = 2`) dan **belum tervalidasi secara klinis**. Data mahasiswa nyata tidak boleh dikumpulkan sebelum tata kelola, penanggung jawab, retensi, dan mekanisme hak subjek data disetujui oleh dosen pengampu serta pihak kampus.
 
 ---
