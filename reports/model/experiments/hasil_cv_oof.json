@@ -1,0 +1,203 @@
+{
+  "evaluation": "training-only out-of-fold predictions; no held-out test data",
+  "class_order": [
+    "rendah",
+    "sedang",
+    "tinggi"
+  ],
+  "folds": 5,
+  "models": {
+    "Baseline": {
+      "accuracy": 0.41875,
+      "macro_precision": 0.13958333333333334,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.19676945668135096,
+      "recall_tinggi": 0.0,
+      "precision_tinggi": 0.0,
+      "f1_tinggi": 0.0,
+      "per_class": {
+        "rendah": {
+          "precision": 0.41875,
+          "recall": 1.0,
+          "f1": 0.5903083700440529,
+          "support": 268
+        },
+        "sedang": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 249
+        },
+        "tinggi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 123
+        }
+      },
+      "confusion_matrix": [
+        [
+          268,
+          0,
+          0
+        ],
+        [
+          249,
+          0,
+          0
+        ],
+        [
+          123,
+          0,
+          0
+        ]
+      ],
+      "tinggi_as_rendah": 123,
+      "roc_auc_ovr_macro": 0.5
+    },
+    "LogReg": {
+      "accuracy": 0.7125,
+      "macro_precision": 0.7014379713636806,
+      "macro_recall": 0.7233413693604658,
+      "macro_f1": 0.7099964171418508,
+      "recall_tinggi": 0.7886178861788617,
+      "precision_tinggi": 0.6598639455782312,
+      "f1_tinggi": 0.7185185185185186,
+      "per_class": {
+        "rendah": {
+          "precision": 0.7940074906367042,
+          "recall": 0.7910447761194029,
+          "f1": 0.7925233644859813,
+          "support": 268
+        },
+        "sedang": {
+          "precision": 0.6504424778761062,
+          "recall": 0.5903614457831325,
+          "f1": 0.6189473684210526,
+          "support": 249
+        },
+        "tinggi": {
+          "precision": 0.6598639455782312,
+          "recall": 0.7886178861788617,
+          "f1": 0.7185185185185186,
+          "support": 123
+        }
+      },
+      "confusion_matrix": [
+        [
+          212,
+          54,
+          2
+        ],
+        [
+          54,
+          147,
+          48
+        ],
+        [
+          1,
+          25,
+          97
+        ]
+      ],
+      "tinggi_as_rendah": 1,
+      "roc_auc_ovr_macro": 0.8758436987360216
+    },
+    "RandomForest": {
+      "accuracy": 0.6671875,
+      "macro_precision": 0.6560383810328153,
+      "macro_recall": 0.6684429746653158,
+      "macro_f1": 0.6610249917384329,
+      "recall_tinggi": 0.6910569105691057,
+      "precision_tinggi": 0.6296296296296297,
+      "f1_tinggi": 0.6589147286821705,
+      "per_class": {
+        "rendah": {
+          "precision": 0.7375886524822695,
+          "recall": 0.7761194029850746,
+          "f1": 0.7563636363636363,
+          "support": 268
+        },
+        "sedang": {
+          "precision": 0.600896860986547,
+          "recall": 0.5381526104417671,
+          "f1": 0.5677966101694916,
+          "support": 249
+        },
+        "tinggi": {
+          "precision": 0.6296296296296297,
+          "recall": 0.6910569105691057,
+          "f1": 0.6589147286821705,
+          "support": 123
+        }
+      },
+      "confusion_matrix": [
+        [
+          208,
+          58,
+          2
+        ],
+        [
+          67,
+          134,
+          48
+        ],
+        [
+          7,
+          31,
+          85
+        ]
+      ],
+      "tinggi_as_rendah": 7,
+      "roc_auc_ovr_macro": 0.84540800357028
+    },
+    "MLP": {
+      "accuracy": 0.7,
+      "macro_precision": 0.6944822291469088,
+      "macro_recall": 0.6933382114795793,
+      "macro_f1": 0.6938303718777862,
+      "recall_tinggi": 0.6747967479674797,
+      "precision_tinggi": 0.6859504132231405,
+      "f1_tinggi": 0.680327868852459,
+      "per_class": {
+        "rendah": {
+          "precision": 0.7745454545454545,
+          "recall": 0.7947761194029851,
+          "f1": 0.7845303867403315,
+          "support": 268
+        },
+        "sedang": {
+          "precision": 0.6229508196721312,
+          "recall": 0.6104417670682731,
+          "f1": 0.6166328600405679,
+          "support": 249
+        },
+        "tinggi": {
+          "precision": 0.6859504132231405,
+          "recall": 0.6747967479674797,
+          "f1": 0.680327868852459,
+          "support": 123
+        }
+      },
+      "confusion_matrix": [
+        [
+          213,
+          53,
+          2
+        ],
+        [
+          61,
+          152,
+          36
+        ],
+        [
+          1,
+          39,
+          83
+        ]
+      ],
+      "tinggi_as_rendah": 1,
+      "roc_auc_ovr_macro": 0.8621731075013411
+    }
+  }
+}

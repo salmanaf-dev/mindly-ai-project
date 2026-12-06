@@ -1,0 +1,7 @@
+actual,predicted,training_oof_count,holdout_aggregate_count
+rendah,sedang,52,12
+rendah,tinggi,2,0
+sedang,rendah,54,11
+sedang,tinggi,49,15
+tinggi,rendah,1,0
+tinggi,sedang,25,7

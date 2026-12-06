@@ -1,5 +1,6 @@
 """Only artifacts generated and reviewed by this team belong in MODEL_DIR."""
 
+import hashlib
 import json
 import math
 from functools import cache
@@ -44,6 +45,13 @@ def _load_model(directory: Path):
             raise ValueError("Threshold tidak valid.")
         if not math.isfinite(threshold) or not 0 <= threshold <= 1:
             raise ValueError("Threshold di luar rentang.")
+        expected_model_hash = metadata.get("model_sha256")
+        if expected_model_hash is not None:
+            actual_model_hash = hashlib.sha256(
+                (directory / "model.joblib").read_bytes()
+            ).hexdigest()
+            if not isinstance(expected_model_hash, str) or actual_model_hash != expected_model_hash:
+                raise ValueError("Checksum model tidak cocok dengan metadata.")
         # joblib is executable serialization. This path must never accept user uploads.
         model = joblib.load(directory / "model.joblib")
         classes = list(model.classes_)
