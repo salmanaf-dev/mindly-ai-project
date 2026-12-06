@@ -11,6 +11,7 @@ instance/*
 !instance/.gitkeep
 data/datasets/raw/*
 !data/datasets/raw/.gitkeep
+!data/datasets/raw/kuesioner_stres.csv
 data/datasets/processed/*
 !data/datasets/processed/.gitkeep
 ai/ml/artifacts/*
