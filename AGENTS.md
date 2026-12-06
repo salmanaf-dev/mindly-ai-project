@@ -96,8 +96,8 @@ class mapping/threshold/privacy/startup. QA audits offline L/P recall+n/disparit
 k-anonymity and UU PDP. Module6 screenshots >=3 input scenarios remain deliverable.
 Done requires acceptance, lint/format/tests/smoke/static asset checks, updated contracts/docs,
 privacy review and actual evidence; no placeholder tests or fabricated reviewer approvals.
-Team pushes to development; main stable, merged by Salman after PR review and passing CI.
-Optional feat/*,fix/*,docs/*,test/* branches merge into development. Conventional Commits. PR includes taskID,
+Team pushes directly to development; no feature branch is required. Main stays stable and is changed only by Salman
+through a reviewed PR from development after CI passes. Conventional Commits. PR includes taskID,
 change/acceptance/test evidence/privacy impact and cross-owner dependencies.
 No push/publish/invite/remote creation without explicit permission. No destructive Git commands.
 No tagv1.0 before actual release readiness; no manufactured commit history.

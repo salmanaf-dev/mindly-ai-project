@@ -135,10 +135,9 @@ Tidak ada push, publikasi, undangan collaborator, atau tag rilis pada bootstrap.
 
 ## Alur Git tim
 
-`main` untuk hasil stabil. Anggota push pekerjaan ke `development`; Salman review
-dan merge PR dari `development` ke `main` setelah CI lulus. Jangan push langsung ke `main`.
-Cabang `feat/*`, `fix/*`, `docs/*`, atau `test/*` boleh dipakai untuk pekerjaan terpisah,
-dengan PR ke `development`. Gunakan Conventional Commits dan template PR.
+`main` untuk hasil stabil. Anggota push pekerjaan langsung ke `development`; tidak perlu membuat
+cabang fitur baru. Salman review dan merge PR dari `development` ke `main` setelah CI lulus.
+Jangan push langsung ke `main`. Gunakan Conventional Commits dan template PR.
 
 Clone pertama:
 
