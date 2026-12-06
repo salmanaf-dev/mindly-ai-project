@@ -52,7 +52,8 @@ rtk proxy .venv/Scripts/python.exe run.py --smoke-test
 ```
 
 CSS biasa diedit langsung di app/static/css/global.css dan disajikan Flask.
-Tidak perlu Node.js, npm, Tailwind, atau build aset. Dependensi Python tetap.
+UI juga memuat runtime Tailwind yang sudah dibundel di repository; tidak perlu
+Node.js, npm, CDN, atau build aset saat menjalankan aplikasi. Dependensi Python tetap.
 LLM uses stdlib HTTP; RAG uses installed NumPy/sklearn, with replaceable embeddings/retrieval.
 No API key, provider, vector service, or model download needed for screening.
 

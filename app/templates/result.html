@@ -1,17 +1,84 @@
-{% extends 'base.html' %}
-{% block page_styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
-{% endblock %}
+{% extends "base.html" %} {% block title %}Hasil Skrining — Mindly{% endblock %}
 {% block content %}
-<article class="card"><p class="eyebrow">Hasil pribadi Â· {{ result.model_version }}</p>
-  <h1>Indikasi risiko {{ result.category }}</h1>
-  <p>{{ result.referral_message }}</p>
-  <p>{{ result.disclaimer }} Model berbasis data sintetis belum tervalidasi klinis.</p>
-  <dl>{% for label, probability in result.probabilities.items() %}
-    <dt>{{ label|capitalize }}</dt><dd>{{ '%.1f'|format(probability * 100) }}%</dd>
-  {% endfor %}</dl>
-  <p>Kontak konseling: {{ contact or 'Belum dikonfigurasi. Tanyakan layanan yang tersedia kepada pihak kampus.' }}</p>
-  <p>Tawaran konseling boleh ditolak tanpa konsekuensi akademik. Hasil perlu tinjauan konselor.</p>
-  <a class="button" href="{{ url_for('screening.form') }}">Mulai lagi</a>
-</article>
+<div class="max-w-2xl mx-auto w-full px-4 py-10 flex-1 flex items-center">
+  <article
+    class="w-full bg-cream-50 rounded-3xl p-6 sm:p-10 shadow-sm border border-cream-200 space-y-6"
+  >
+    <!-- Header Hasil -->
+    <div class="space-y-2 border-b border-cream-200 pb-5">
+      <p class="text-xs font-semibold text-ink-500 uppercase tracking-wider">
+        Hasil Pribadi &middot; {{ result.model_version }}
+      </p>
+      <h1
+        class="text-2xl sm:text-3xl font-bold tracking-tight {% if result.category == 'tinggi' %}text-terra-500{% elif result.category == 'sedang' %}text-amber-600{% else %}text-sage-600{% endif %}"
+      >
+        Indikasi risiko {{ result.category }}
+      </h1>
+      <p class="text-sm text-ink-800 leading-relaxed pt-1">
+        {{ result.referral_message }}
+      </p>
+    </div>
+
+    <!-- Distribusi Probabilitas -->
+    <div class="space-y-3">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-ink-500">
+        Rincian Probabilitas Klasifikasi
+      </h2>
+      <dl class="space-y-3 bg-white p-5 rounded-2xl border border-cream-200">
+        {% for label, probability in result.probabilities.items() %}
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <dt class="text-ink-800">{{ label|capitalize }}</dt>
+            <dd class="text-ink-500">
+              {{ '%.1f'|format(probability * 100) }}%
+            </dd>
+          </div>
+          <progress
+            value="{{ '%.1f'|format(probability * 100) }}"
+            max="100"
+            class="w-full h-2 rounded-full overflow-hidden {% if label == 'tinggi' %} accent-terra-400 {% elif label == 'sedang' %} accent-amber-500 {% else %} accent-sage-500 {% endif %}"
+          >
+            {{ '%.1f'|format(probability * 100) }}%
+          </progress>
+        </div>
+        {% endfor %}
+      </dl>
+    </div>
+
+    <!-- Informasi Kontak & Etika -->
+    <div
+      class="p-4 rounded-2xl bg-white border border-cream-200 space-y-2 text-xs text-ink-500 leading-relaxed"
+    >
+      <p>
+        <strong class="text-ink-800">Kontak Konseling:</strong>
+        {{ contact or 'Belum dikonfigurasi. Tanyakan layanan yang tersedia
+        kepada pihak kampus.' }}
+      </p>
+      <p>
+        Tawaran konseling boleh ditolak tanpa konsekuensi akademik. Hasil perlu
+        tinjauan konselor.
+      </p>
+      <p class="text-[11px] pt-1 border-t border-cream-200">
+        {{ result.disclaimer }} Model berbasis data sintetis belum tervalidasi
+        klinis.
+      </p>
+    </div>
+
+    <!-- Navigasi Bawah -->
+    <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+      <a
+        href="{{ url_for('public.index') }}"
+        class="px-5 py-3 rounded-full border border-cream-200 bg-white hover:bg-cream-200/70 text-ink-800 text-xs sm:text-sm font-semibold transition"
+      >
+        &larr; Beranda
+      </a>
+      <a
+        href="{{ url_for('screening.form') }}"
+        class="px-6 py-3 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+      >
+        Mulai Asesmen Lagi
+      </a>
+    </div>
+  </article>
+</div>
 {% endblock %}

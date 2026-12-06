@@ -1,41 +1,91 @@
 "use strict";
 
-const form = document.querySelector("#screening-form");
-if (form) {
-  const steps = [...form.querySelectorAll("[data-step]")];
-  const previous = document.querySelector("#previous");
-  const next = document.querySelector("#next");
-  let current = 0;
-  function showStep() {
-    steps.forEach((step, index) => { step.hidden = index !== current; });
-    previous.hidden = current === 0;
-    next.hidden = current === steps.length - 1;
-    document.querySelector("#submit").hidden = current !== steps.length - 1;
-    document.querySelector("#progress").value = current + 1;
-    document.querySelector("#step-label").textContent = `Bagian ${current + 1} dari 3`;
-    const review = document.querySelector("#review");
-    review.replaceChildren();
-    for (const input of form.querySelectorAll('input[type="number"]')) {
-      const term = document.createElement("dt");
-      term.textContent = input.closest("label").firstChild.textContent.trim();
-      const value = document.createElement("dd");
-      value.textContent = input.value || "Belum diisi";
-      review.append(term, value);
-    }
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("screening-form");
+  if (!form) return;
+
+  const steps = document.querySelectorAll(".form-step");
+  const indicators = document.querySelectorAll(".step-indicator");
+  const btnHome = document.getElementById("btn-home");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnSubmit = document.getElementById("btn-submit");
+  const errorBox = document.getElementById("form-error");
+  const consentCheck = document.getElementById("consent_contact");
+  const contactField = document.getElementById("contact_field");
+  let currentStep = 1;
+
+  if (consentCheck && contactField) {
+    consentCheck.addEventListener("change", () => {
+      contactField.classList.toggle("hidden", !consentCheck.checked);
+    });
   }
-  next.addEventListener("click", () => {
-    const inputs = [...steps[current].querySelectorAll("input"), form.elements.consent];
-    if (inputs.every(input => input.reportValidity())) {
-      current += 1;
-      showStep();
-      steps[current].querySelector("input").focus();
+
+  function validateStep(stepNum) {
+    errorBox.classList.add("hidden");
+    const activeSection = document.querySelector(
+      `.form-step[data-step="${stepNum}"]`,
+    );
+    const requiredInputs = activeSection.querySelectorAll("input[required]");
+
+    for (const input of requiredInputs) {
+      if (input.type === "radio") {
+        const groupChecked = activeSection.querySelector(
+          `input[name="${input.name}"]:checked`,
+        );
+        if (!groupChecked) {
+          errorBox.textContent =
+            "Silakan pilih salah satu opsi terlebih dahulu sebelum melanjutkan.";
+          errorBox.classList.remove("hidden");
+          return false;
+        }
+      } else if (!input.value.trim() || !input.checkValidity()) {
+        errorBox.textContent =
+          "Pastikan semua kolom pada langkah ini sudah diisi dengan benar.";
+        errorBox.classList.remove("hidden");
+        input.focus();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function updateUI() {
+    steps.forEach((s) =>
+      s.classList.toggle("hidden", Number(s.dataset.step) !== currentStep),
+    );
+    indicators.forEach((ind) => {
+      const s = Number(ind.dataset.step);
+      const dot = ind.querySelector(".step-dot");
+      ind.classList.toggle("opacity-50", s > currentStep);
+      dot.className =
+        s <= currentStep
+          ? "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-terra-400 text-white shrink-0"
+          : "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-cream-200 text-ink-800 shrink-0";
+    });
+
+    if (btnHome) btnHome.classList.toggle("hidden", currentStep !== 1);
+    if (btnPrev) btnPrev.classList.toggle("hidden", currentStep === 1);
+    btnNext.classList.toggle("hidden", currentStep === steps.length);
+    btnSubmit.classList.toggle("hidden", currentStep !== steps.length);
+  }
+
+  btnNext.addEventListener("click", () => {
+    if (validateStep(currentStep)) {
+      currentStep++;
+      updateUI();
     }
   });
-  previous.addEventListener("click", () => { current -= 1; showStep(); });
-  // Reveal invalid fields before native validation tries to focus a hidden input.
-  form.addEventListener("invalid", event => {
-    const index = steps.findIndex(step => step.contains(event.target));
-    if (index >= 0) { current = index; showStep(); }
-  }, true);
-  showStep();
-}
+
+  btnPrev.addEventListener("click", () => {
+    errorBox.classList.add("hidden");
+    if (currentStep > 1) {
+      currentStep--;
+      updateUI();
+    }
+  });
+
+  form.addEventListener("submit", (e) => {
+    if (!validateStep(currentStep)) e.preventDefault();
+  });
+});

@@ -43,7 +43,7 @@ rtk proxy .venv/Scripts/python.exe -m ai.rag.ingest
 ```
 
 No approved documents means clear refusal and no empty/fake index. Index lives under
-ai/rag/storage/index.json, ignored by Git. Character chunks800 overlap100; local
+ai/rag/storage/index.json and may be committed after public-source review. Character chunks800 overlap100; local
 HashingVectorizer512, normalized cosine retrieval, default top3/minscore.2.
 This lexical baseline is not a semantic/clinical model; matching may be insufficient.
 save_store(records,path,embedder=...) and LocalRetriever(path,embedder=...) allow

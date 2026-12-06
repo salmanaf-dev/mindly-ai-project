@@ -1,0 +1,30 @@
+{
+  "experiment_id": "ME-01-ME-02-2026-12-06",
+  "dataset_rows": 800,
+  "training_rows": 640,
+  "training_data_sha256": "30f6cf1cb08fcb0a47becf2e5a65dd8c74d29e4f53c7dc2b03664729a4165883",
+  "held_out_rows_sealed": 160,
+  "stratified_test_size": 0.2,
+  "split_random_state": 42,
+  "selected_by": "training-only mean Stratified 5-Fold CV Macro F1, tie-break OOF recall_tinggi",
+  "dataset_type": "synthetic",
+  "training_features": [
+    "semester",
+    "beban_sks",
+    "jam_tidur",
+    "jam_kerja",
+    "jam_layar",
+    "olahraga_per_minggu",
+    "dukungan_sosial",
+    "ipk"
+  ],
+  "class_order": [
+    "rendah",
+    "sedang",
+    "tinggi"
+  ],
+  "cv_folds": 5,
+  "cv_random_state": 42,
+  "held_out_usage": "sealed; excluded from model selection, fitting, tuning, and threshold selection",
+  "selected_model": "LogReg"
+}

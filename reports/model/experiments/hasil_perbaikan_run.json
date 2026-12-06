@@ -1,0 +1,27 @@
+{
+  "experiment_id": "ME-03-2026-12-06",
+  "training_rows": 640,
+  "cv_folds": 5,
+  "cv_random_state": 42,
+  "primary_metric": "macro_f1",
+  "supporting_metric": "recall_tinggi",
+  "baseline_source": "reports\\model\\experiments\\hasil_cv.csv",
+  "baseline_reused_without_refit": true,
+  "baseline_training_data_sha256": "30f6cf1cb08fcb0a47becf2e5a65dd8c74d29e4f53c7dc2b03664729a4165883",
+  "grid_search": {
+    "strategy": "nested 5-fold GridSearchCV within each outer training fold",
+    "scoring": "f1_macro",
+    "parameter_grid": {
+      "logisticregression__C": [
+        0.1,
+        0.5,
+        1.0,
+        2.0,
+        5.0
+      ]
+    },
+    "class_weight": "balanced"
+  },
+  "held_out_usage": "excluded from strategy comparison and hyperparameter selection",
+  "best_improvement_by_macro_f1_then_recall_tinggi": "grid_search_C"
+}

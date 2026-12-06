@@ -90,7 +90,8 @@ rtk proxy .venv/Scripts/python.exe run.py --smoke-test
 
 Linux mengganti `.venv/Scripts/python.exe` dengan `.venv/bin/python`.
 Edit langsung `app/static/css/global.css`; muat ulang browser untuk melihat perubahan.
-JavaScript native tetap di `app/static/js/`. Tanpa Node.js, npm, Tailwind atau CDN.
+JavaScript native dan runtime Tailwind yang sudah dibundel tetap di `app/static/js/`.
+Tanpa Node.js, npm, CDN, atau build aset saat runtime.
 CI GitHub Actions disiapkan; hasil eksekusi remote belum tersedia.
 
 ## Kontrak dan kepemilikan
@@ -135,10 +136,9 @@ Tidak ada push, publikasi, undangan collaborator, atau tag rilis pada bootstrap.
 
 ## Alur Git tim
 
-`main` untuk hasil stabil. Anggota push pekerjaan ke `development`; Salman review
-dan merge PR dari `development` ke `main` setelah CI lulus. Jangan push langsung ke `main`.
-Cabang `feat/*`, `fix/*`, `docs/*`, atau `test/*` boleh dipakai untuk pekerjaan terpisah,
-dengan PR ke `development`. Gunakan Conventional Commits dan template PR.
+`main` untuk hasil stabil. Anggota push pekerjaan langsung ke `development`; tidak perlu membuat
+cabang fitur baru. Salman review dan merge PR dari `development` ke `main` setelah CI lulus.
+Jangan push langsung ke `main`. Gunakan Conventional Commits dan template PR.
 
 Clone pertama:
 
