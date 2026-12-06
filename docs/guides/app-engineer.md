@@ -4,8 +4,9 @@
 
 Mengembangkan halaman screening, hasil, login dan antrean konselor; menjaga
 validasi, CSRF, autentikasi, SQLite dan integrasi model (AE-01–AE-04).
-Satu server Flask melayani web dan API. CSS biasa dan JavaScript native;
-tidak ada Node.js, npm atau Tailwind.
+Satu server Flask melayani web dan API. CSS biasa, JavaScript native, dan runtime
+Tailwind yang sudah dibundel disajikan langsung oleh Flask; tidak ada Node.js, npm,
+CDN, atau build aset saat runtime.
 
 ## Folder mana yang harus saya buka?
 

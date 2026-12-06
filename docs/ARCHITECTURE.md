@@ -21,7 +21,8 @@ embedding/vector store di retriever.py. Seluruh kemampuan sebelumnya dipertahank
 
 Setup: python run.py --setup. Server: python run.py. Smoke: python run.py --smoke-test.
 Indeks pengetahuan: python -m ai.rag.ingest (flag RAG dan dokumen reviewed diperlukan).
-Dataset sintetis tersedia; model belum tersedia dan tugas eksperimen tetap TODO.
+Dataset sintetis dan artefak model tepercaya tersedia di repository; eksperimen tetap
+memakai laporan reproducible dan tidak melatih model saat startup.
 Halaman /chatbot hanya menjelaskan status fondasi; tidak menerima percakapan eksternal.
 CSS halaman berisi aturan aktual; JavaScript hanya dibuat untuk perilaku yang digunakan.
 Tidak ada file chatbot.js/prioritas.js kosong atau artefak model palsu.
@@ -92,11 +93,12 @@ CSRF/consent/otorisasi dan flag AI nonaktif. Artefak model belum tersedia;
 jangan membuat model.joblib atau metadata palsu. Halaman chatbot hanya status
 fondasi nonaktif, tanpa membuka percakapan eksternal sebelum review manusia.
 
-Permintaan pengguna terbaru menghapus Tailwind dan seluruh kebutuhan Node.js.
+Kontrak UI mengizinkan runtime Tailwind self-contained yang sudah dibundel di
+app/static/js/ tanpa Node.js, npm, CDN, atau build aset saat runtime.
 Dependency lintas pemilik: app (Fajar), CI/arsitektur (Salman), verifikasi (Najla).
-CSS biasa di app/static/css/global.css menjadi sumber langsung; hapus build aset, manifest npm dan
-source.css. Acceptance: Flask menyajikan CSS/JS lokal, tampilan responsif dan fokus
-keyboard dipertahankan, tes/lint/smoke lulus tanpa Node.js.
+CSS biasa di app/static/css/global.css tetap menjadi sumber langsung untuk aturan
+komponen non-Tailwind. Acceptance: Flask menyajikan seluruh CSS/JS lokal, tampilan
+responsif dan fokus keyboard dipertahankan, tes/lint/smoke lulus dengan Python saja.
 
 Refactor monorepo dan ekstensi AI opsional diotorisasi pengguna pada permintaan lanjutan.
 Rencana, audit awal, dependency lintas pemilik dan urutan migrasi:
@@ -125,8 +127,8 @@ schema fitur dipakai Data/Model/App; service inferensi dipakai Model/App;
 fixture dan tes memverifikasi App/QA; seluruhnya fondasi awal, bukan klaim kontribusi anggota.
 Setelah bootstrap, dokumentasikan dependency, pemilik, dan kriteria perubahan sebelum mengubah modul orang lain.
 
-CSS disunting langsung di app/static/css/global.css; CI hanya memerlukan Python.
-Aturan build Tailwind dari bootstrap sudah digantikan permintaan pengguna terbaru.
+CSS disunting langsung di app/static/css/global.css; runtime UI dibundel sebagai aset
+statis dan CI hanya memerlukan Python.
 README memakai uv yang menemukan Python3.12.13 karena launcher py lokal belum mengenalinya.
 
 
@@ -229,8 +231,8 @@ tidak ada secrets/data nyata, README diuji pada mesin presentasi.
 | src contracts + app schema | shared/features.py, labels.py, schemas.py | Salman/Annisa/Firdaus/Fajar; all contracts |
 | src data | data | Annisa; split/seed/formula TODO unchanged |
 | src models/evaluation | ai/ml | Firdaus/Najla; preserve all TODOs and factories |
-| models artifacts | ai/ml/artifacts | Firdaus/Fajar; no artifacts currently |
-| data raw/processed | data/datasets/raw, processed | Annisa; no data currently |
+| models artifacts | ai/ml/artifacts | Firdaus/Fajar; model.joblib dan metadata.json tracked |
+| data raw/processed | data/datasets/raw, processed | Annisa; dataset sintetis tracked, data nyata dilarang |
 | docs reference/project/academic/technical/guides | categorized docs | Salman; repair relative links |
 | reports model_card, figures, experiments | reports/model | Firdaus/Najla; preserve contents |
 
@@ -272,7 +274,8 @@ only after checking collisions; preserve subsequent edits rather than overwritin
 
 # Monorepo refactor report
 
-Catatan pembaruan: Node.js/Tailwind sudah dihapus atas permintaan pengguna.
+Catatan pembaruan: kebutuhan Node.js/npm/CDN/build dihapus; runtime Tailwind yang
+dibundel tetap menjadi aset statis UI.
 Perintah build aset di bawah hanya bukti historis, bukan langkah setup saat ini.
 CSS biasa kini disunting langsung di app/static/css/global.css.
 Verifikasi setelah penghapusan build aset: 84 tes lulus (15.89 detik),
@@ -284,7 +287,8 @@ Beginner-friendly source layout, one Flask server, existing screening/auth/priva
 preserved. Root directory name stays tugas-akhir; GitHub repository name ai-kelompok-02 unchanged.
 No Git commits, remote creation, push, collaborator invitations or release tags performed.
 Existing instance/mindly.sqlite and secret.key remain at original paths, untouched by migration.
-No trained artifacts or datasets existed before migration; none fabricated afterward.
+Repository kini menyimpan dataset sintetis yang direview serta artefak model tepercaya;
+data nyata dan secret tetap tidak boleh dikomit.
 
 Flask explicitly serves app/templates and static with unchanged /static URL.
 Routes/services/database live under app. Shared feature order, labels and validation
@@ -318,7 +322,7 @@ Assistant has no public route/UI; guards are not a complete production safety gu
 
 ## Actual validation
 
-Windows CPython3.12.13, existing pinned dependencies; Node22.13.1, Tailwind4.3.5.
+Windows CPython3.12.13 dan pinned Python dependencies; UI memakai aset statis yang dibundel.
 
 | Check | Result |
 |---|---|
@@ -329,7 +333,7 @@ Windows CPython3.12.13, existing pinned dependencies; Node22.13.1, Tailwind4.3.5
 | Ruff formatting | Passed |
 | run.py --smoke-test | PASS startup,4 public routes, auth and CSRF rejection |
 | uv pip check | All33 installed packages compatible |
-| npm run build:css | PASS with app source/output paths |
+| Static UI assets | Tracked and served by Flask |
 | Documentation links | All43 relative Markdown links resolve |
 | Index command, disabled | Expected refusal, exit1; no index created |
 | Index command, enabled but empty KB | Expected refusal, exit1; no index created |

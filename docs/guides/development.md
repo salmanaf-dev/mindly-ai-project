@@ -90,7 +90,8 @@ rtk proxy .venv/Scripts/python.exe run.py --smoke-test
 
 Linux mengganti `.venv/Scripts/python.exe` dengan `.venv/bin/python`.
 Edit langsung `app/static/css/global.css`; muat ulang browser untuk melihat perubahan.
-JavaScript native tetap di `app/static/js/`. Tanpa Node.js, npm, Tailwind atau CDN.
+JavaScript native dan runtime Tailwind yang sudah dibundel tetap di `app/static/js/`.
+Tanpa Node.js, npm, CDN, atau build aset saat runtime.
 CI GitHub Actions disiapkan; hasil eksekusi remote belum tersedia.
 
 ## Kontrak dan kepemilikan

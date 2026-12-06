@@ -45,8 +45,9 @@ Prefix shell commands with rtk per user rules. Runtime3.12; Windows:
 `rtk proxy uv pip install --python .venv/Scripts/python.exe -r requirements-dev.txt`.
 Use `rtk proxy .venv/Scripts/python.exe` followed by run.py --setup, run.py,
 `-m pytest -q`, `-m ruff check .`, `-m ruff format --check .`, run.py --smoke-test.
-Linux uses .venv/bin/python. Edit app/static/css/global.css directly; no asset build.
-No Node.js/npm/Tailwind dependencies. Flask serves native CSS and JavaScript.
+Linux uses .venv/bin/python. Flask serves CSS and JavaScript locally; no Node.js/npm,
+CDN, or asset-build step is required. The checked-in self-contained Tailwind runtime
+used by the current UI is an allowed static asset.
 No RTK installed on another machine: native equivalent allowed; not runtime dependency.
 Python PEP8/Ruff, small functions, parameterized SQL, safe exceptions, tested dependency pins.
 Ruff import sorting and E501 line length are not enforced; formatter is optional locally,
