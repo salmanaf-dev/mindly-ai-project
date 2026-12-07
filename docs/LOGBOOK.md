@@ -131,3 +131,17 @@ Bootstrap dibantu AI bukan bukti kontribusi individu. Isi hanya pekerjaan nyata 
 
 - Setelah audit cleanup, 25 file implementasi, tes, dokumentasi, model card, laporan, dan artefak eksperimen Model Engineer di-commit pada branch `model-engineer` dengan pesan `feat(ml): finalize model engineer ME-01 through ME-07`.
 - Commit `65e620d34178adc2ca5159efd8a5cb9e6e652ad5` memiliki parent `17cc23c43655c6439c55345b27cec6c6ac606e60`. Commit tetap lokal dan belum di-push; model serta metadata runtime yang diabaikan Git tidak termasuk.
+
+---
+
+# Progres QA & Ethics
+
+## QA-01 — Audit fairness recall risiko tinggi offline & dokumentasi tata kelola
+
+- **Tanggal WIB:** 7 Desember 2026
+- Mengimplementasikan `audit_high_risk_recall(...)` di `ai/ml/evaluate.py` untuk audit *offline* *recall* kelas risiko `"tinggi"` berdasarkan atribut kelompok (`"L"` dan `"P"`), tanpa menjadikan jenis kelamin sebagai fitur atau isian di aplikasi, serta mengembalikan `None` (`undefined_no_positive`) pada kelompok tanpa kasus positif aktual.
+- Menambahkan *unit test* pada `tests/test_fairness.py` dan mendokumentasikan tata kelola audit *fairness* *offline* serta *k-anonymity* pada `docs/ETHICS.md`.
+- **Tes & lint:** seluruh *suite* pytest lulus (**144 passed**) dan `ruff check .` bersih.
+- **Git:** di-*commit* pada *branch* `development` (`89541e0`), di-*rebase* terhadap perubahan terbaru di `origin/development`, lalu di-*push* (`a456405`).
+- **Status:** implementasi, pengujian, dan dokumentasi tata kelola selesai; rekap audit angka berbasis prediksi final model serta data gender *offline* dicatat ke `reports/ethics/` saat tersedia.
+- **File:** `ai/ml/evaluate.py`, `tests/test_fairness.py`, dan `docs/ETHICS.md`.
