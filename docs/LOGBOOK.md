@@ -143,5 +143,13 @@ Bootstrap dibantu AI bukan bukti kontribusi individu. Isi hanya pekerjaan nyata 
 - Menambahkan *unit test* pada `tests/test_fairness.py` dan mendokumentasikan tata kelola audit *fairness* *offline* serta *k-anonymity* pada `docs/ETHICS.md`.
 - **Tes & lint:** seluruh *suite* pytest lulus (**144 passed**) dan `ruff check .` bersih.
 - **Git:** di-*commit* pada *branch* `development` (`89541e0`), di-*rebase* terhadap perubahan terbaru di `origin/development`, lalu di-*push* (`a456405`).
-- **Status:** implementasi, pengujian, dan dokumentasi tata kelola selesai; rekap audit angka berbasis prediksi final model serta data gender *offline* dicatat ke `reports/ethics/` saat tersedia.
+- **Status:** selesai (QA-01); implementasi, pengujian, dan dokumentasi tata kelola selesai; rekap audit angka berbasis prediksi final model serta data gender *offline* dicatat ke `reports/ethics/` saat tersedia.
 - **File:** `ai/ml/evaluate.py`, `tests/test_fairness.py`, dan `docs/ETHICS.md`.
+
+## QA-02 — Baseline pengujian, validasi kajian UU PDP, dokumentasi etika/model card, dan draf skenario QA-03/QA-04
+
+- **Tanggal WIB:** 6 Desember 2026
+- Menjalankan baseline pengujian (`pytest` — 119 passed), pemeriksaan `ruff check`, serta `python run.py --smoke-test` dan memastikan semuanya lulus.
+- *push* pembaruan `docs/ETHICS.md` dan draf `reports/model/model_card.md`, serta menyiapkan draf 6 skenario uji dan rencana *screenshot* untuk QA-03/QA-04 di `reports/testing/qa_checklist_and_scenarios.md`.
+- **Status:** selesai (QA-02).
+- **File:** `docs/ETHICS.md`, `reports/model/model_card.md`, dan `reports/testing/qa_checklist_and_scenarios.md`.
