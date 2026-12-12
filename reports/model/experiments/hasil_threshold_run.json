@@ -1,0 +1,56 @@
+{
+  "experiment_id": "ME-04-2026-12-06",
+  "method": "nested outer Stratified 5-Fold OOF; inner Stratified 5-Fold GridSearchCV for C on outer training rows",
+  "training_rows": 640,
+  "training_data_sha256": "30f6cf1cb08fcb0a47becf2e5a65dd8c74d29e4f53c7dc2b03664729a4165883",
+  "dataset_type": "synthetic",
+  "split_random_state": 42,
+  "stratified_test_size": 0.2,
+  "cv_folds": 5,
+  "cv_random_state": 42,
+  "parameter_grid": {
+    "logisticregression__C": [
+      0.1,
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ]
+  },
+  "class_weight": "balanced",
+  "selected_model_strategy": "ME-03 nested GridSearchCV Logistic Regression; C selected independently within each outer training fold",
+  "class_order": [
+    "rendah",
+    "sedang",
+    "tinggi"
+  ],
+  "threshold_rule": "p_tinggi >= threshold promotes tinggi; otherwise argmax over all classes",
+  "threshold_candidates": [
+    1.0,
+    0.95,
+    0.9,
+    0.85,
+    0.8,
+    0.75,
+    0.7,
+    0.65,
+    0.6,
+    0.55,
+    0.5,
+    0.45,
+    0.4,
+    0.35,
+    0.3,
+    0.25,
+    0.2
+  ],
+  "selection": {
+    "selected_threshold": 0.35,
+    "selection_rule": "max Macro F1 among thresholds with recall_tinggi >= 0.80; tie-break by precision_tinggi then larger threshold; otherwise retain argmax threshold 1.0",
+    "target_recall_met": true,
+    "selected_strategy": "high_promotion"
+  },
+  "recall_tinggi_target": 0.8,
+  "selection_bias": "exploratory: thresholds selected and summarized on the same training OOF rows; not a generalization estimate",
+  "held_out_usage": "excluded; no holdout rows supplied to ME-04 functions"
+}

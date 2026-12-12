@@ -1,4 +1,5 @@
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -8,17 +9,8 @@ __pycache__/
 !.env.example
 instance/*
 !instance/.gitkeep
-data/datasets/raw/*
-!data/datasets/raw/.gitkeep
-data/datasets/processed/*
-!data/datasets/processed/.gitkeep
-ai/ml/artifacts/*
-!ai/ml/artifacts/.gitkeep
-ai/rag/storage/*
-!ai/rag/storage/.gitkeep
 node_modules/
 *.sqlite*
-*.joblib
 *.log
 coverage.xml
 .coverage

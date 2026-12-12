@@ -1,0 +1,229 @@
+{
+  "evaluation": "training-only outer 5-fold OOF; hyperparameter search is nested within each training fold",
+  "class_order": [
+    "rendah",
+    "sedang",
+    "tinggi"
+  ],
+  "folds": 5,
+  "strategies": {
+    "LogReg_initial": {
+      "accuracy": 0.7125,
+      "macro_precision": 0.7014379713636806,
+      "macro_recall": 0.7233413693604658,
+      "macro_f1": 0.7099964171418508,
+      "recall_tinggi": 0.7886178861788617,
+      "precision_tinggi": 0.6598639455782312,
+      "f1_tinggi": 0.7185185185185186,
+      "per_class": {
+        "rendah": {
+          "precision": 0.7940074906367042,
+          "recall": 0.7910447761194029,
+          "f1": 0.7925233644859813,
+          "support": 268
+        },
+        "sedang": {
+          "precision": 0.6504424778761062,
+          "recall": 0.5903614457831325,
+          "f1": 0.6189473684210526,
+          "support": 249
+        },
+        "tinggi": {
+          "precision": 0.6598639455782312,
+          "recall": 0.7886178861788617,
+          "f1": 0.7185185185185186,
+          "support": 123
+        }
+      },
+      "confusion_matrix": [
+        [
+          212,
+          54,
+          2
+        ],
+        [
+          54,
+          147,
+          48
+        ],
+        [
+          1,
+          25,
+          97
+        ]
+      ],
+      "tinggi_as_rendah": 1,
+      "roc_auc_ovr_macro": 0.8758436987360216
+    },
+    "class_weight_none": {
+      "accuracy": 0.70625,
+      "macro_precision": 0.7078013528969436,
+      "macro_recall": 0.6904649297347136,
+      "macro_f1": 0.6979160746424173,
+      "recall_tinggi": 0.6260162601626016,
+      "precision_tinggi": 0.719626168224299,
+      "f1_tinggi": 0.6695652173913044,
+      "per_class": {
+        "rendah": {
+          "precision": 0.7830882352941176,
+          "recall": 0.7947761194029851,
+          "f1": 0.7888888888888889,
+          "support": 268
+        },
+        "sedang": {
+          "precision": 0.6206896551724138,
+          "recall": 0.6506024096385542,
+          "f1": 0.6352941176470588,
+          "support": 249
+        },
+        "tinggi": {
+          "precision": 0.719626168224299,
+          "recall": 0.6260162601626016,
+          "f1": 0.6695652173913044,
+          "support": 123
+        }
+      },
+      "confusion_matrix": [
+        [
+          213,
+          54,
+          1
+        ],
+        [
+          58,
+          162,
+          29
+        ],
+        [
+          1,
+          45,
+          77
+        ]
+      ],
+      "tinggi_as_rendah": 1,
+      "roc_auc_ovr_macro": 0.8793941880280416
+    },
+    "class_weight_high_2": {
+      "accuracy": 0.709375,
+      "macro_precision": 0.6982001326828913,
+      "macro_recall": 0.7191028401922214,
+      "macro_f1": 0.706336806730092,
+      "recall_tinggi": 0.7804878048780488,
+      "precision_tinggi": 0.6620689655172414,
+      "f1_tinggi": 0.7164179104477612,
+      "per_class": {
+        "rendah": {
+          "precision": 0.7838827838827839,
+          "recall": 0.7985074626865671,
+          "f1": 0.7911275415896488,
+          "support": 268
+        },
+        "sedang": {
+          "precision": 0.6486486486486487,
+          "recall": 0.5783132530120482,
+          "f1": 0.6114649681528662,
+          "support": 249
+        },
+        "tinggi": {
+          "precision": 0.6620689655172414,
+          "recall": 0.7804878048780488,
+          "f1": 0.7164179104477612,
+          "support": 123
+        }
+      },
+      "confusion_matrix": [
+        [
+          214,
+          52,
+          2
+        ],
+        [
+          58,
+          144,
+          47
+        ],
+        [
+          1,
+          26,
+          96
+        ]
+      ],
+      "tinggi_as_rendah": 1,
+      "roc_auc_ovr_macro": 0.8764380387751931
+    },
+    "grid_search_C": {
+      "accuracy": 0.7140625,
+      "macro_precision": 0.7018843196806756,
+      "macro_recall": 0.7244902434638444,
+      "macro_f1": 0.710510570213173,
+      "recall_tinggi": 0.7886178861788617,
+      "precision_tinggi": 0.6554054054054054,
+      "f1_tinggi": 0.7158671586715867,
+      "per_class": {
+        "rendah": {
+          "precision": 0.7955390334572491,
+          "recall": 0.7985074626865671,
+          "f1": 0.7970204841713222,
+          "support": 268
+        },
+        "sedang": {
+          "precision": 0.6547085201793722,
+          "recall": 0.5863453815261044,
+          "f1": 0.6186440677966102,
+          "support": 249
+        },
+        "tinggi": {
+          "precision": 0.6554054054054054,
+          "recall": 0.7886178861788617,
+          "f1": 0.7158671586715867,
+          "support": 123
+        }
+      },
+      "confusion_matrix": [
+        [
+          214,
+          52,
+          2
+        ],
+        [
+          54,
+          146,
+          49
+        ],
+        [
+          1,
+          25,
+          97
+        ]
+      ],
+      "tinggi_as_rendah": 1,
+      "roc_auc_ovr_macro": 0.8722502832225603
+    }
+  },
+  "run": {
+    "experiment_id": "ME-03-2026-12-06",
+    "training_rows": 640,
+    "cv_folds": 5,
+    "cv_random_state": 42,
+    "primary_metric": "macro_f1",
+    "supporting_metric": "recall_tinggi",
+    "baseline_source": "reports\\model\\experiments\\hasil_cv.csv",
+    "baseline_reused_without_refit": true,
+    "grid_search": {
+      "strategy": "nested 5-fold GridSearchCV within each outer training fold",
+      "scoring": "f1_macro",
+      "parameter_grid": {
+        "logisticregression__C": [
+          0.1,
+          0.5,
+          1.0,
+          2.0,
+          5.0
+        ]
+      },
+      "class_weight": "balanced"
+    },
+    "held_out_usage": "excluded from strategy comparison and hyperparameter selection",
+    "best_improvement_by_macro_f1_then_recall_tinggi": "grid_search_C"
+  }
+}

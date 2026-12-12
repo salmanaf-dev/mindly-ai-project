@@ -1,5 +1,36 @@
-{% extends 'base.html' %}
+{% extends "base.html" %} {% block title %}{{ status }} — Mindly{% endblock %}
 {% block content %}
-<article class="card"><h1>{{ status }}</h1><p role="alert">{{ message }}</p>
-<a href="{{ url_for('public.index') }}">Kembali ke beranda</a></article>
+<div
+  class="max-w-lg mx-auto w-full px-4 py-12 flex-1 flex items-center justify-center"
+>
+  <article
+    class="w-full bg-cream-50 rounded-3xl p-8 sm:p-10 shadow-sm border border-cream-200 text-center space-y-5"
+  >
+    <div
+      class="w-16 h-16 mx-auto rounded-2xl bg-terra-400/15 text-terra-500 flex items-center justify-center text-2xl font-bold"
+    >
+      {{ status }}
+    </div>
+
+    <div class="space-y-2">
+      <h1 class="text-xl sm:text-2xl font-bold text-ink-800">
+        {% if status == 503 %} Layanan Skrining Belum Siap {% elif status == 404
+        %} Halaman Tidak Ditemukan {% else %} Terjadi Kendala Permintaan {%
+        endif %}
+      </h1>
+      <p role="alert" class="text-sm text-ink-500 leading-relaxed">
+        {{ message }}
+      </p>
+    </div>
+
+    <div class="pt-3">
+      <a
+        href="{{ url_for('public.index') }}"
+        class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-semibold shadow-sm transition"
+      >
+        &larr; Kembali ke Beranda
+      </a>
+    </div>
+  </article>
+</div>
 {% endblock %}

@@ -48,9 +48,10 @@ ID adalah pseudonim acak tanpa pemetaan identitas, bukan sarana mengambil hasil 
 
 Pemilik ekspor Firdaus; pemilik integrasi Fajar. Perubahan kontrak ditinjau Salman.
 
-`ai/ml/artifacts/model.joblib` dan `ai/ml/artifacts/metadata.json` hanya hasil lokal tepercaya.
+`ai/ml/artifacts/model.joblib` dan `ai/ml/artifacts/metadata.json` adalah artefak tepercaya
+yang disimpan di repository untuk dipakai bersama oleh tim.
 Joblib dapat mengeksekusi kode: jangan menerima unggahan atau artefak tak tepercaya.
-Kedua file belum disediakan; starter mengembalikan 503.
+Jika artefak tidak tersedia atau gagal divalidasi, starter mengembalikan 503.
 
 Factory memuat artefak valid sekali ke cache per proses/path. Request memakai model
 yang sama; tidak retrain atau reload tiap request. Restart server setelah ekspor/perubahan.

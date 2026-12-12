@@ -1,14 +1,159 @@
-{% extends 'base.html' %}
-{% block title %}Mindly Assistant{% endblock %}
-{% block page_styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
-{% endblock %}
-{% block content %}
-<section class="card assistant-status" aria-labelledby="assistant-title">
-  <h1 id="assistant-title">Mindly Assistant</h1>
-  <p>Percakapan belum diaktifkan. Fondasi LLM dan RAG tersedia untuk pengembangan setelah tinjauan manusia.</p>
-  <p>Assistant hanya untuk informasi kesejahteraan mahasiswa, bukan diagnosis atau pengganti konselor.
-    Percakapan tidak dipantau sebagai layanan darurat.</p>
-  <a href="{{ url_for('screening.form') }}">Buka screening</a>
-</section>
+{% extends "base.html" %} {% block title %}Mindly Assistant{% endblock %} {%
+block page_styles %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/chatbot.css') }}"
+/>
+{% endblock %} {% block content %}
+<div
+  class="h-[100dvh] overflow-hidden bg-cream-100 flex items-center justify-center p-0 sm:p-6"
+>
+  <!-- Single Centered Chat Card (Full viewport di HP, Floating Card di Desktop) -->
+  <section
+    class="card assistant-status w-full max-w-2xl h-full sm:h-[640px] max-h-[100dvh] sm:max-h-[90vh] bg-white sm:rounded-[2rem] shadow-lg sm:border border-cream-200 overflow-hidden flex flex-col"
+    aria-labelledby="assistant-title"
+  >
+    <!-- Header Panel Chat (Tetap di atas / shrink-0, proporsional di HP) -->
+    <header
+      class="shrink-0 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-cream-200 bg-white flex items-center justify-between gap-2.5"
+    >
+      <!-- Kiri: Logo + Judul + Sub-badge sejajar rapi -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img
+          src="{{ url_for('static', filename='img/mindly-logo.jpg') }}"
+          alt="Logo Mindly"
+          class="w-9 h-9 rounded-full object-cover border border-cream-200 mix-blend-multiply shrink-0"
+        />
+        <div class="min-w-0">
+          <h1
+            id="assistant-title"
+            class="text-base sm:text-lg font-bold text-ink-800 leading-tight truncate"
+          >
+            Mindly Assistant
+          </h1>
+          <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+            <span
+              class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider leading-none"
+            >
+              LLM + RAG Standby
+            </span>
+            <span
+              class="hidden xs:inline-block px-2 py-0.5 rounded-full bg-sage-500/15 text-sage-700 text-[9px] sm:text-[10px] font-bold leading-none"
+            >
+              ETHICAL GUARDRAIL
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: Tombol Beranda pas ukurannya -->
+      <a
+        href="{{ url_for('public.index') }}"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-800 hover:bg-cream-200/70 px-3.5 py-2 rounded-full bg-cream-50 border border-cream-200 transition shrink-0"
+      >
+        <span>&larr;</span>
+        <span>Beranda</span>
+      </a>
+    </header>
+
+    <!-- Area Gelembung Chat (Hanya bagian ini yang bisa di-scroll) -->
+    <div
+      class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4 sm:space-y-5 text-xs sm:text-sm leading-relaxed bg-cream-50/30"
+    >
+      <!-- Bubble User (Kanan) -->
+      <div class="flex items-end justify-end gap-2">
+        <div
+          class="bg-ink-800 text-white px-4 py-3 rounded-2xl rounded-br-sm max-w-[82%] shadow-2xs"
+        >
+          Halo Mindly, apakah fitur percakapan langsung sudah bisa dipakai
+          sekarang?
+        </div>
+        <div
+          class="w-7 h-7 rounded-full bg-sage-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0"
+        >
+          Mhs
+        </div>
+      </div>
+
+      <!-- Bubble Assistant (Kiri) -->
+      <div class="flex items-start gap-2.5">
+        <img
+          src="{{ url_for('static', filename='img/mindly-logo.jpg') }}"
+          alt="Mindly"
+          class="w-7 h-7 rounded-full object-cover border border-cream-200 shrink-0 mt-0.5"
+        />
+        <div
+          class="bg-cream-100 border border-cream-200 text-ink-800 px-4 py-3.5 rounded-2xl rounded-tl-sm max-w-[85%] space-y-2"
+        >
+          <p class="font-medium">
+            Percakapan belum diaktifkan. Fondasi LLM dan RAG tersedia untuk
+            pengembangan setelah tinjauan manusia.
+          </p>
+          <p class="text-ink-500 text-xs">
+            Untuk pemetaan tingkat stres akademik dan keseharian saat ini, kamu
+            dapat langsung mengisi formulir skrining 3 langkah secara anonim.
+          </p>
+        </div>
+      </div>
+
+      <!-- Divider Batasan & Etika -->
+      <div class="relative flex items-center py-1">
+        <div class="flex-grow border-t border-cream-200"></div>
+        <span
+          class="shrink mx-3 text-[10px] font-semibold text-ink-500 uppercase tracking-wider"
+        >
+          Batasan &amp; Etika Layanan
+        </span>
+        <div class="flex-grow border-t border-cream-200"></div>
+      </div>
+
+      <!-- Bubble Peringatan Etika (Kontrak Wajib Pytest) -->
+      <div class="flex items-start gap-2.5">
+        <div
+          class="w-7 h-7 rounded-full bg-terra-400/20 text-terra-500 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5"
+        >
+          !
+        </div>
+        <div
+          class="bg-white border border-cream-200 text-ink-500 px-4 py-3.5 rounded-2xl rounded-tl-sm max-w-[88%] space-y-2.5 shadow-2xs text-xs"
+        >
+          <p>
+            Assistant hanya untuk informasi kesejahteraan mahasiswa, bukan
+            diagnosis atau pengganti konselor. Percakapan tidak dipantau sebagai
+            layanan darurat.
+          </p>
+          <div class="pt-0.5">
+            <a
+              href="{{ url_for('screening.form') }}"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream-100 hover:bg-sage-600 hover:text-white text-ink-800 font-semibold text-xs border border-cream-200 transition"
+            >
+              Buka screening &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Bar Bawah (Selalu menempel di bawah / shrink-0) -->
+    <footer
+      class="shrink-0 p-3 sm:p-4 bg-cream-50/90 border-t border-cream-200"
+    >
+      <div
+        class="flex items-center justify-between gap-2 bg-white pl-4 pr-1.5 py-1.5 rounded-full border border-cream-200 shadow-2xs"
+      >
+        <span class="text-xs text-ink-500 truncate">
+          Percakapan belum diaktifkan (menunggu modul RAG)...
+        </span>
+        <a
+          href="{{ url_for('screening.form') }}"
+          class="w-8 h-8 rounded-full bg-sage-600 hover:bg-sage-700 text-white flex items-center justify-center text-xs font-bold shrink-0 transition"
+          title="Buka screening"
+          aria-label="Buka screening"
+        >
+          &rarr;
+        </a>
+      </div>
+    </footer>
+  </section>
+</div>
 {% endblock %}

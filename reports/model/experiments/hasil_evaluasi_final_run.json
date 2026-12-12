@@ -1,0 +1,81 @@
+{
+  "experiment_id": "ME-06-2026-12-06",
+  "status": "complete",
+  "started_at_utc": "2026-12-06T07:49:35.893110+00:00",
+  "candidate_frozen_before_holdout": true,
+  "candidate_source": "user-approved ME-05 Logistic Regression candidate",
+  "model_name": "Logistic Regression",
+  "model_version": "me05-provisional-cv-candidate",
+  "model_sha256": "608045250a91dc515f45edb6e4dbb91f7f40e2103ac0cc7abbb5622fb6c4e769",
+  "training_data_sha256": "30f6cf1cb08fcb0a47becf2e5a65dd8c74d29e4f53c7dc2b03664729a4165883",
+  "training_rows": 640,
+  "dataset_rows": 800,
+  "holdout_rows": 160,
+  "holdout_indices_sha256": "5f67f552b218ecd86dd2ebf4e4ee368eabbe62850b1982759ec4e96fefda23cd",
+  "dataset_type": "synthetic",
+  "dataset_seed": 2,
+  "split": {
+    "method": "stratified train_test_split; holdout indices are complement of saved ME-04 training OOF indices",
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "class_order": [
+    "rendah",
+    "sedang",
+    "tinggi"
+  ],
+  "feature_names": [
+    "semester",
+    "beban_sks",
+    "jam_tidur",
+    "jam_kerja",
+    "jam_layar",
+    "olahraga_per_minggu",
+    "dukungan_sosial",
+    "ipk"
+  ],
+  "model_config": {
+    "estimator_class": "Pipeline",
+    "steps": [
+      {
+        "name": "standardscaler",
+        "class": "StandardScaler",
+        "parameters": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        }
+      },
+      {
+        "name": "logisticregression",
+        "class": "LogisticRegression",
+        "parameters": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "dual": false,
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "l1_ratio": 0.0,
+          "max_iter": 1000,
+          "n_jobs": null,
+          "penalty": "deprecated",
+          "random_state": null,
+          "solver": "lbfgs",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        }
+      }
+    ]
+  },
+  "prediction_strategy": "argmax",
+  "high_risk_threshold": 1.0,
+  "threshold_0_35_used": false,
+  "tuning_or_selection_on_holdout": false,
+  "holdout_accessed": true,
+  "predictions_generated": true,
+  "evaluation_complete": true,
+  "failure_stage": null,
+  "phase": "complete",
+  "completed_at_utc": "2026-12-06T07:49:35.970033+00:00"
+}

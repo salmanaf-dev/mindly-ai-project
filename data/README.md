@@ -21,8 +21,9 @@ rtk proxy .venv/Scripts/python.exe -m pytest tests/test_data.py -q
 ```
 
 Generator mengganti CSV default; UUID baru dibuat setiap eksekusi, tetapi fitur,
-gender dan label tetap sama dengan seed 2. CSV sintetis yang ditinjau disimpan di Git;
-file data lain tetap diabaikan. EDA memperbarui hanya bagian di antara penanda
+gender dan label tetap sama dengan seed 2. Dataset dummy yang direview boleh disimpan
+di Git agar tim tidak perlu mengunduhnya terpisah. Data mahasiswa nyata tetap dilarang
+tanpa consent dan tata kelola. EDA memperbarui hanya bagian di antara penanda
 `mindly-eda`, sehingga catatan manual di luar bagian tersebut tetap tersimpan.
 
 Versi reproduksi: Python 3.12, NumPy 2.5.5, pandas 3.1.2 (lihat requirements.txt).

@@ -1,45 +1,384 @@
-{% extends 'base.html' %}
-{% from 'components/ui.html' import alert, input %}
-{% block title %}Screening Â· Mindly{% endblock %}
+{% extends "base.html" %} {% block title %}Skrining Stres — Mindly{% endblock %}
 {% block page_styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/screening.css') }}">
-{% endblock %}
-{% block page_scripts %}
-<script src="{{ url_for('static', filename='js/screening.js') }}" defer></script>
-{% endblock %}
-{% block content %}
-<h1>Kenali keseharianmu</h1>
-<p>Demo pendidikan. Gunakan profil sintetis sampai tata kelola data nyata disetujui.</p>
-{% if error %}{{ alert(error) }}{% endif %}
-<form action="{{ url_for('screening.submit') }}" method="post" class="card" id="screening-form">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <label class="consent"><input type="checkbox" name="consent" value="true" required>
-    Saya memahami hasil bukan diagnosis dan menyetujui pemrosesan delapan jawaban untuk screening,
-    pencatatan minimal, serta antrean tinjauan konselor. Saya boleh menolak konseling tanpa
-    konsekuensi akademik.</label>
-  <p id="step-label" aria-live="polite">Tiga bagian kuesioner</p>
-  <progress id="progress" max="3" value="1" aria-label="Progres kuesioner"></progress>
-  {% set labels = {
-    'semester': 'Semester berjalan', 'beban_sks': 'Beban SKS', 'ipk': 'IPK terakhir',
-    'jam_tidur': 'Tidur (jam/hari)', 'jam_kerja': 'Kerja paruh waktu (jam/minggu)',
-    'jam_layar': 'Waktu layar (jam/hari)', 'olahraga_per_minggu': 'Olahraga (hari/minggu)',
-    'dukungan_sosial': 'Dukungan sosial (1 sangat rendah, 5 sangat tinggi)'} %}
-  {% for title, names in [
-    ('Informasi akademik', ['semester', 'beban_sks', 'ipk']),
-    ('Gaya hidup', ['jam_tidur', 'jam_kerja', 'jam_layar', 'olahraga_per_minggu']),
-    ('Dukungan sosial dan tinjauan', ['dukungan_sosial'])] %}
-  <fieldset data-step><legend>{{ loop.index }}. {{ title }}</legend>
-    {% for name in names %}
-      {{ input(name, labels[name], features[name][0].__name__, features[name][1], features[name][2]) }}
-    {% endfor %}
-    {% if loop.last %}<p>Tinjau jawaban sebelum mengirim. Gunakan tombol Kembali untuk memperbaiki.</p>
-    <dl id="review"></dl>{% endif %}
-  </fieldset>
-  {% endfor %}
-  <div class="actions">
-    <button type="button" id="previous" class="secondary" hidden>Kembali</button>
-    <button type="button" id="next" hidden>Lanjut</button>
-    <button type="submit" id="submit">Kirim screening</button>
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/screening.css') }}"
+/>
+{% endblock %} {% block content %}
+<div class="max-w-5xl mx-auto w-full px-4 py-8 flex-1 flex items-center">
+  <div
+    class="w-full bg-cream-50 rounded-3xl shadow-sm border border-cream-200 overflow-hidden grid grid-cols-1 md:grid-cols-12"
+  >
+    <!-- Sidebar Progres 3 Langkah -->
+    <aside
+      class="md:col-span-4 bg-white p-6 sm:p-8 border-b md:border-b-0 md:border-r border-cream-200 flex flex-col justify-between"
+    >
+      <div>
+        <a
+          href="/"
+          class="text-lg font-bold text-ink-800 flex items-center gap-2"
+        >
+          <span class="w-3 h-3 rounded-full bg-sage-500"></span> Mindly
+        </a>
+        <h2 class="text-2xl font-bold mt-6 leading-snug">
+          Cek Kondisi Stresmu
+        </h2>
+        <p class="text-xs text-ink-500 mt-2">
+          Lengkapi 8 indikator akademik dan keseharian berikut dalam 3 langkah
+          singkat.
+        </p>
+
+        <!-- Stepper -->
+        <ol class="mt-8 space-y-6" id="stepper-list">
+          <li class="step-indicator flex items-start gap-3" data-step="1">
+            <span
+              class="step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-terra-400 text-white shrink-0"
+              >1</span
+            >
+            <div>
+              <p class="text-sm font-semibold">Profil Akademik</p>
+              <p class="text-xs text-ink-500">Semester, beban SKS, dan IPK</p>
+            </div>
+          </li>
+          <li
+            class="step-indicator flex items-start gap-3 opacity-50"
+            data-step="2"
+          >
+            <span
+              class="step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-cream-200 text-ink-800 shrink-0"
+              >2</span
+            >
+            <div>
+              <p class="text-sm font-semibold">Pola Tidur & Fisik</p>
+              <p class="text-xs text-ink-500">
+                Durasi tidur, layar, dan olahraga
+              </p>
+            </div>
+          </li>
+          <li
+            class="step-indicator flex items-start gap-3 opacity-50"
+            data-step="3"
+          >
+            <span
+              class="step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-cream-200 text-ink-800 shrink-0"
+              >3</span
+            >
+            <div>
+              <p class="text-sm font-semibold">Aktivitas & Persetujuan</p>
+              <p class="text-xs text-ink-500">
+                Jam kerja, dukungan sosial & izin
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <p class="text-[11px] text-ink-500 mt-8">
+        Jangan masukkan nama, NIM, atau identitas pribadi. Hasil ini bukan
+        diagnosis klinis.
+      </p>
+    </aside>
+
+    <!-- Area Form 3 Langkah -->
+    <form
+      id="screening-form"
+      method="POST"
+      action="{{ url_for('screening.submit') }}"
+      novalidate
+      class="md:col-span-8 p-6 sm:p-10 flex flex-col justify-between"
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <!-- Alert Error dari Server maupun Validasi Client -->
+      <div
+        id="form-error"
+        role="alert"
+        aria-live="polite"
+        class="{% if not error %}hidden {% endif %}mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"
+      >
+        {{ error or '' }}
+      </div>
+
+      <!-- STEP 1: Profil Akademik -->
+      <section class="form-step space-y-5" data-step="1">
+        <div
+          class="flex items-center justify-between border-b border-cream-200 pb-3"
+        >
+          <h3 class="text-base font-bold">Profil Akademik</h3>
+          <span
+            class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
+            >01 / 03</span
+          >
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="semester" class="block text-sm font-bold mb-1.5"
+              >Semester Saat Ini</label
+            >
+            <input
+              id="semester"
+              name="semester"
+              type="number"
+              step="1"
+              min="1"
+              max="8"
+              placeholder="1 – 8"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+            />
+            <p class="text-[11px] text-ink-500 mt-1">
+              Bilangan bulat antara 1 sampai 8.
+            </p>
+          </div>
+
+          <div>
+            <label for="beban_sks" class="block text-sm font-bold mb-1.5"
+              >Beban SKS</label
+            >
+            <input
+              id="beban_sks"
+              name="beban_sks"
+              type="number"
+              step="1"
+              min="12"
+              max="24"
+              placeholder="12 – 24"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+            />
+            <p class="text-[11px] text-ink-500 mt-1">
+              Total SKS semester ini (12–24).
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <label for="ipk" class="block text-sm font-bold mb-1.5"
+            >Indeks Prestasi Kumulatif (IPK)</label
+          >
+          <input
+            id="ipk"
+            name="ipk"
+            type="number"
+            step="0.01"
+            min="1.5"
+            max="4.0"
+            placeholder="Contoh: 3.45"
+            required
+            class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+          />
+          <p class="text-[11px] text-ink-500 mt-1">
+            Rentang nilai yang didukung: 1.50 – 4.00.
+          </p>
+        </div>
+      </section>
+
+      <!-- STEP 2: Pola Tidur & Gaya Hidup -->
+      <section class="form-step hidden space-y-5" data-step="2">
+        <div
+          class="flex items-center justify-between border-b border-cream-200 pb-3"
+        >
+          <h3 class="text-base font-bold">Pola Tidur & Keseharian</h3>
+          <span
+            class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
+            >02 / 03</span
+          >
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="jam_tidur" class="block text-sm font-bold mb-1.5"
+              >Rata-rata Jam Tidur / Hari</label
+            >
+            <input
+              id="jam_tidur"
+              name="jam_tidur"
+              type="number"
+              step="0.5"
+              min="3"
+              max="10"
+              placeholder="3 – 10 jam"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+            />
+            <p class="text-[11px] text-ink-500 mt-1">
+              Rentang 3 hingga 10 jam per hari.
+            </p>
+          </div>
+
+          <div>
+            <label for="jam_layar" class="block text-sm font-bold mb-1.5"
+              >Durasi Layar / Hari (Jam)</label
+            >
+            <input
+              id="jam_layar"
+              name="jam_layar"
+              type="number"
+              step="0.5"
+              min="1"
+              max="16"
+              placeholder="1 – 16 jam"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+            />
+            <p class="text-[11px] text-ink-500 mt-1">
+              Total waktu menatap layar (1–16 jam).
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <label
+            for="olahraga_per_minggu"
+            class="block text-sm font-bold mb-1.5"
+            >Frekuensi Olahraga per Minggu</label
+          >
+          <input
+            id="olahraga_per_minggu"
+            name="olahraga_per_minggu"
+            type="number"
+            step="1"
+            min="0"
+            max="5"
+            placeholder="0 – 5 kali"
+            required
+            class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+          />
+          <p class="text-[11px] text-ink-500 mt-1">
+            Jumlah sesi olahraga dalam seminggu (0–5 kali).
+          </p>
+        </div>
+      </section>
+
+      <!-- STEP 3: Aktivitas Tambahan, Dukungan & Persetujuan -->
+      <section class="form-step hidden space-y-5" data-step="3">
+        <div
+          class="flex items-center justify-between border-b border-cream-200 pb-3"
+        >
+          <h3 class="text-base font-bold">Aktivitas & Dukungan Sosial</h3>
+          <span
+            class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-ink-500"
+            >03 / 03</span
+          >
+        </div>
+
+        <div>
+          <label for="jam_kerja" class="block text-sm font-bold mb-1.5"
+            >Jam Kerja / Organisasi per Minggu</label
+          >
+          <input
+            id="jam_kerja"
+            name="jam_kerja"
+            type="number"
+            step="1"
+            min="0"
+            max="24"
+            placeholder="0 – 24 jam"
+            required
+            class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:outline-none focus:border-terra-400 text-sm"
+          />
+          <p class="text-[11px] text-ink-500 mt-1">
+            Isi 0 jika tidak bekerja paruh waktu (0–24).
+          </p>
+        </div>
+
+        <div>
+          <span id="label-dukungan" class="block text-sm font-bold mb-1">
+            Tingkat Dukungan Sosial
+          </span>
+          <p class="text-[11px] text-ink-500 mb-2.5 leading-relaxed">
+            Seberapa besar bantuan emosional, perhatian, atau tempat bercerita
+            yang kamu rasakan dari keluarga, teman, atau orang terdekat saat
+            menghadapi masalah.
+          </p>
+          <div
+            class="grid grid-cols-2 sm:grid-cols-5 gap-2"
+            role="radiogroup"
+            aria-labelledby="label-dukungan"
+          >
+            {% for val, ket in [(1, 'Sangat Rendah'), (2, 'Rendah'), (3,
+            'Cukup'), (4, 'Baik'), (5, 'Sangat Baik')] %}
+            <label class="cursor-pointer">
+              <input
+                type="radio"
+                name="dukungan_sosial"
+                value="{{ val }}"
+                class="peer sr-only"
+                required
+              />
+              <div
+                class="p-3 rounded-2xl bg-white border-2 border-cream-200 peer-checked:border-terra-400 peer-checked:bg-cream-50 peer-focus-visible:ring-2 peer-focus-visible:ring-terra-400 transition text-center"
+              >
+                <p class="font-bold text-base">{{ val }}</p>
+                <p class="text-[10px] text-ink-500 mt-0.5 leading-tight">
+                  {{ ket }}
+                </p>
+              </div>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Persetujuan Eksplisit (Wajib sesuai shared/schemas.py) -->
+        <div class="p-4 rounded-2xl bg-white border border-cream-200">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              id="consent"
+              name="consent"
+              value="true"
+              required
+              class="mt-1 rounded text-sage-600 focus:ring-sage-500"
+            />
+            <span class="text-xs text-ink-500 leading-relaxed">
+              <strong class="text-ink-800"
+                >Persetujuan Sukarela (Wajib):</strong
+              >
+              Saya memahami bahwa Mindly bukan alat diagnosis klinis dan
+              menyetujui pemrosesan 8 isian anonim ini untuk skrining awal.
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Navigasi Bawah -->
+      <div
+        class="pt-8 mt-8 border-t border-cream-200 flex items-center justify-between gap-3"
+      >
+        <div class="flex items-center">
+          <a
+            href="{{ url_for('public.index') }}"
+            id="btn-home"
+            class="px-6 py-3 rounded-full border border-cream-200 bg-white hover:bg-cream-200/70 text-ink-800 text-sm font-semibold transition"
+          >
+            &larr; Beranda
+          </a>
+          <button
+            type="button"
+            id="btn-prev"
+            class="hidden px-6 py-3 rounded-full border border-cream-200 bg-white hover:bg-cream-200/70 text-ink-800 text-sm font-semibold transition"
+          >
+            &larr; Kembali
+          </button>
+        </div>
+        <button
+          type="button"
+          id="btn-next"
+          class="px-7 py-3 rounded-full bg-ink-800 hover:bg-ink-800/90 text-white text-sm font-semibold transition"
+        >
+          Lanjut &rarr;
+        </button>
+        <button
+          type="submit"
+          id="btn-submit"
+          class="hidden px-7 py-3 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition"
+        >
+          Lihat Hasil Analisis
+        </button>
+      </div>
+    </form>
   </div>
-</form>
+</div>
+
+<script src="{{ url_for('static', filename='js/screening.js') }}"></script>
 {% endblock %}

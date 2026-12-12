@@ -1,0 +1,717 @@
+{
+  "experiment_id": "ME-07-2026-12-06",
+  "analysis_scope": "saved nested-CV training OOF plus saved ME-06 aggregate-only results",
+  "training_oof": {
+    "source": "reports\\model\\experiments\\hasil_threshold_oof_predictions.csv",
+    "training_data_sha256": "30f6cf1cb08fcb0a47becf2e5a65dd8c74d29e4f53c7dc2b03664729a4165883",
+    "n_samples": 640,
+    "class_order": [
+      "rendah",
+      "sedang",
+      "tinggi"
+    ],
+    "features": [
+      "semester",
+      "beban_sks",
+      "jam_tidur",
+      "jam_kerja",
+      "jam_layar",
+      "olahraga_per_minggu",
+      "dukungan_sosial",
+      "ipk"
+    ],
+    "model_procedure": "ME-03 nested GridSearchCV Logistic Regression; C selected independently within each outer training fold",
+    "outer_folds": 5,
+    "cv_random_state": 42,
+    "selected_C_by_fold": {
+      "1": 1.0,
+      "2": 0.1,
+      "3": 1.0,
+      "4": 0.5,
+      "5": 1.0
+    },
+    "prediction_rule": "argmax of saved OOF probabilities in rendah/sedang/tinggi order (threshold 1.0 equivalent)",
+    "analysis": {
+      "n_samples": 640,
+      "n_correct": 457,
+      "n_errors": 183,
+      "accuracy": 0.7140625,
+      "class_order": [
+        "rendah",
+        "sedang",
+        "tinggi"
+      ],
+      "confusion_matrix": [
+        [
+          214,
+          52,
+          2
+        ],
+        [
+          54,
+          146,
+          49
+        ],
+        [
+          1,
+          25,
+          97
+        ]
+      ],
+      "directed_errors": [
+        {
+          "actual": "sedang",
+          "predicted": "rendah",
+          "count": 54
+        },
+        {
+          "actual": "rendah",
+          "predicted": "sedang",
+          "count": 52
+        },
+        {
+          "actual": "sedang",
+          "predicted": "tinggi",
+          "count": 49
+        },
+        {
+          "actual": "tinggi",
+          "predicted": "sedang",
+          "count": 25
+        },
+        {
+          "actual": "rendah",
+          "predicted": "tinggi",
+          "count": 2
+        },
+        {
+          "actual": "tinggi",
+          "predicted": "rendah",
+          "count": 1
+        }
+      ],
+      "bidirectional_error_pairs": [
+        {
+          "classes": [
+            "rendah",
+            "sedang"
+          ],
+          "count": 106
+        },
+        {
+          "classes": [
+            "sedang",
+            "tinggi"
+          ],
+          "count": 74
+        },
+        {
+          "classes": [
+            "rendah",
+            "tinggi"
+          ],
+          "count": 3
+        }
+      ],
+      "high_to_medium": 25,
+      "high_to_low": 1,
+      "medium_to_high": 49,
+      "medium_to_low": 54,
+      "low_to_medium": 52,
+      "low_to_high": 2,
+      "minimum_profile_size": 5,
+      "feature_profiles": [
+        {
+          "group": "all_correct",
+          "n": 457,
+          "feature": "semester",
+          "status": "available",
+          "mean": 4.442013129102845,
+          "median": 4.0,
+          "std": 2.2820395943877845,
+          "q25": 2.0,
+          "q75": 6.0
+        },
+        {
+          "group": "all_correct",
+          "n": 457,
+          "feature": "beban_sks",
+          "status": "available",
+          "mean": 17.90153172866521,
+          "median": 18.0,
+          "std": 3.728320058106557,
+          "q25": 15.0,
+          "q75": 21.0
+        },
+        {
+          "group": "all_correct",
+          "n": 457,
+          "feature": "jam_tidur",
+          "status": "available",
+          "mean": 6.4161925601750545,
+          "median": 6.5,
+          "std": 1.198464089309972,
+          "q25": 5.6,
+          "q75": 7.2
+        },
+        {
+          "group": "all_correct",
+          "n": 457,
+          "feature": "jam_kerja",
+          "status": "available",
+          "mean": 8.210065645514224,
+          "median": 8.0,
+          "std": 9.265555163921977,
+          "q25": 0.0,
+          "q75": 16.0
+        },
+        {
+          "group": "all_correct",
+          "n": 457,
+          "feature": "jam_layar",
+          "status": "available",
+          "mean": 7.101312910284463,
+          "median": 7.1,
+          "std": 2.4651426119086643,
+          "q25": 5.5,
+          "q75": 8.8
+        },
+        {
+          "group": "all_correct",
+          "n": 457,
+          "feature": "olahraga_per_minggu",
+          "status": "available",
+          "mean": 2.553610503282276,
+          "median": 3.0,
+          "std": 1.7199401653897783,
+          "q25": 1.0,
+          "q75": 4.0
+        },
+        {
+          "group": "all_correct",
+          "n": 457,
+          "feature": "dukungan_sosial",
+          "status": "available",
+          "mean": 3.1094091903719914,
+          "median": 3.0,
+          "std": 1.4407368519248402,
+          "q25": 2.0,
+          "q75": 4.0
+        },
+        {
+          "group": "all_correct",
+          "n": 457,
+          "feature": "ipk",
+          "status": "available",
+          "mean": 3.236805251641138,
+          "median": 3.24,
+          "std": 0.39443979725247086,
+          "q25": 2.96,
+          "q75": 3.52
+        },
+        {
+          "group": "all_errors",
+          "n": 183,
+          "feature": "semester",
+          "status": "available",
+          "mean": 4.595628415300546,
+          "median": 5.0,
+          "std": 2.3229345105463124,
+          "q25": 3.0,
+          "q75": 7.0
+        },
+        {
+          "group": "all_errors",
+          "n": 183,
+          "feature": "beban_sks",
+          "status": "available",
+          "mean": 18.530054644808743,
+          "median": 18.0,
+          "std": 3.75747218881854,
+          "q25": 15.0,
+          "q75": 22.0
+        },
+        {
+          "group": "all_errors",
+          "n": 183,
+          "feature": "jam_tidur",
+          "status": "available",
+          "mean": 6.352459016393443,
+          "median": 6.5,
+          "std": 1.033760853598159,
+          "q25": 5.7,
+          "q75": 7.1
+        },
+        {
+          "group": "all_errors",
+          "n": 183,
+          "feature": "jam_kerja",
+          "status": "available",
+          "mean": 7.868852459016393,
+          "median": 0.0,
+          "std": 9.128163296054181,
+          "q25": 0.0,
+          "q75": 16.0
+        },
+        {
+          "group": "all_errors",
+          "n": 183,
+          "feature": "jam_layar",
+          "status": "available",
+          "mean": 6.954098360655737,
+          "median": 7.2,
+          "std": 2.5351533172414595,
+          "q25": 5.6,
+          "q75": 8.5
+        },
+        {
+          "group": "all_errors",
+          "n": 183,
+          "feature": "olahraga_per_minggu",
+          "status": "available",
+          "mean": 2.349726775956284,
+          "median": 2.0,
+          "std": 1.609753046275544,
+          "q25": 1.0,
+          "q75": 4.0
+        },
+        {
+          "group": "all_errors",
+          "n": 183,
+          "feature": "dukungan_sosial",
+          "status": "available",
+          "mean": 2.7704918032786887,
+          "median": 3.0,
+          "std": 1.371532903015208,
+          "q25": 2.0,
+          "q75": 4.0
+        },
+        {
+          "group": "all_errors",
+          "n": 183,
+          "feature": "ipk",
+          "status": "available",
+          "mean": 3.168961748633879,
+          "median": 3.18,
+          "std": 0.36982994853917106,
+          "q25": 2.91,
+          "q75": 3.43
+        },
+        {
+          "group": "high_correct",
+          "n": 97,
+          "feature": "semester",
+          "status": "available",
+          "mean": 4.556701030927835,
+          "median": 4.0,
+          "std": 2.3092615710301043,
+          "q25": 3.0,
+          "q75": 7.0
+        },
+        {
+          "group": "high_correct",
+          "n": 97,
+          "feature": "beban_sks",
+          "status": "available",
+          "mean": 20.391752577319586,
+          "median": 21.0,
+          "std": 3.1076407886816106,
+          "q25": 18.0,
+          "q75": 23.0
+        },
+        {
+          "group": "high_correct",
+          "n": 97,
+          "feature": "jam_tidur",
+          "status": "available",
+          "mean": 5.343298969072165,
+          "median": 5.2,
+          "std": 0.999052386065462,
+          "q25": 4.7,
+          "q75": 6.1
+        },
+        {
+          "group": "high_correct",
+          "n": 97,
+          "feature": "jam_kerja",
+          "status": "available",
+          "mean": 11.29896907216495,
+          "median": 8.0,
+          "std": 9.504565732291518,
+          "q25": 0.0,
+          "q75": 24.0
+        },
+        {
+          "group": "high_correct",
+          "n": 97,
+          "feature": "jam_layar",
+          "status": "available",
+          "mean": 7.898969072164949,
+          "median": 7.7,
+          "std": 2.6194184646183403,
+          "q25": 6.2,
+          "q75": 9.7
+        },
+        {
+          "group": "high_correct",
+          "n": 97,
+          "feature": "olahraga_per_minggu",
+          "status": "available",
+          "mean": 1.9278350515463918,
+          "median": 2.0,
+          "std": 1.5761729936278963,
+          "q25": 1.0,
+          "q75": 3.0
+        },
+        {
+          "group": "high_correct",
+          "n": 97,
+          "feature": "dukungan_sosial",
+          "status": "available",
+          "mean": 1.8762886597938144,
+          "median": 2.0,
+          "std": 0.9271116882416199,
+          "q25": 1.0,
+          "q75": 2.0
+        },
+        {
+          "group": "high_correct",
+          "n": 97,
+          "feature": "ipk",
+          "status": "available",
+          "mean": 3.1219587628865986,
+          "median": 3.13,
+          "std": 0.3831846790801884,
+          "q25": 2.86,
+          "q75": 3.4
+        },
+        {
+          "group": "high_to_medium",
+          "n": 25,
+          "feature": "semester",
+          "status": "available",
+          "mean": 4.12,
+          "median": 3.0,
+          "std": 2.5871477215909673,
+          "q25": 2.0,
+          "q75": 6.0
+        },
+        {
+          "group": "high_to_medium",
+          "n": 25,
+          "feature": "beban_sks",
+          "status": "available",
+          "mean": 19.48,
+          "median": 18.0,
+          "std": 2.8154336551704904,
+          "q25": 17.0,
+          "q75": 22.0
+        },
+        {
+          "group": "high_to_medium",
+          "n": 25,
+          "feature": "jam_tidur",
+          "status": "available",
+          "mean": 5.988,
+          "median": 6.2,
+          "std": 1.0909934310831877,
+          "q25": 5.4,
+          "q75": 6.6
+        },
+        {
+          "group": "high_to_medium",
+          "n": 25,
+          "feature": "jam_kerja",
+          "status": "available",
+          "mean": 8.0,
+          "median": 0.0,
+          "std": 9.521904571390467,
+          "q25": 0.0,
+          "q75": 16.0
+        },
+        {
+          "group": "high_to_medium",
+          "n": 25,
+          "feature": "jam_layar",
+          "status": "available",
+          "mean": 6.4879999999999995,
+          "median": 6.5,
+          "std": 2.6837970613790207,
+          "q25": 5.1,
+          "q75": 8.4
+        },
+        {
+          "group": "high_to_medium",
+          "n": 25,
+          "feature": "olahraga_per_minggu",
+          "status": "available",
+          "mean": 2.12,
+          "median": 2.0,
+          "std": 1.8556220879622374,
+          "q25": 0.0,
+          "q75": 4.0
+        },
+        {
+          "group": "high_to_medium",
+          "n": 25,
+          "feature": "dukungan_sosial",
+          "status": "available",
+          "mean": 3.08,
+          "median": 3.0,
+          "std": 1.1150485789118487,
+          "q25": 2.0,
+          "q75": 4.0
+        },
+        {
+          "group": "high_to_medium",
+          "n": 25,
+          "feature": "ipk",
+          "status": "available",
+          "mean": 3.0940000000000003,
+          "median": 3.04,
+          "std": 0.36690143998990615,
+          "q25": 2.86,
+          "q75": 3.29
+        },
+        {
+          "group": "high_to_low",
+          "n": 1,
+          "feature": "semester",
+          "status": "suppressed_small_group",
+          "mean": null,
+          "median": null,
+          "std": null,
+          "q25": null,
+          "q75": null
+        },
+        {
+          "group": "high_to_low",
+          "n": 1,
+          "feature": "beban_sks",
+          "status": "suppressed_small_group",
+          "mean": null,
+          "median": null,
+          "std": null,
+          "q25": null,
+          "q75": null
+        },
+        {
+          "group": "high_to_low",
+          "n": 1,
+          "feature": "jam_tidur",
+          "status": "suppressed_small_group",
+          "mean": null,
+          "median": null,
+          "std": null,
+          "q25": null,
+          "q75": null
+        },
+        {
+          "group": "high_to_low",
+          "n": 1,
+          "feature": "jam_kerja",
+          "status": "suppressed_small_group",
+          "mean": null,
+          "median": null,
+          "std": null,
+          "q25": null,
+          "q75": null
+        },
+        {
+          "group": "high_to_low",
+          "n": 1,
+          "feature": "jam_layar",
+          "status": "suppressed_small_group",
+          "mean": null,
+          "median": null,
+          "std": null,
+          "q25": null,
+          "q75": null
+        },
+        {
+          "group": "high_to_low",
+          "n": 1,
+          "feature": "olahraga_per_minggu",
+          "status": "suppressed_small_group",
+          "mean": null,
+          "median": null,
+          "std": null,
+          "q25": null,
+          "q75": null
+        },
+        {
+          "group": "high_to_low",
+          "n": 1,
+          "feature": "dukungan_sosial",
+          "status": "suppressed_small_group",
+          "mean": null,
+          "median": null,
+          "std": null,
+          "q25": null,
+          "q75": null
+        },
+        {
+          "group": "high_to_low",
+          "n": 1,
+          "feature": "ipk",
+          "status": "suppressed_small_group",
+          "mean": null,
+          "median": null,
+          "std": null,
+          "q25": null,
+          "q75": null
+        }
+      ],
+      "uncertainty_profiles": [
+        {
+          "group": "all_correct",
+          "n": 457,
+          "status": "available",
+          "mean_top_probability": 0.7327102436492536,
+          "mean_true_class_probability": 0.7327102436492536,
+          "mean_top_two_margin": 0.5076179352749455,
+          "mean_entropy": 0.5943733074883515
+        },
+        {
+          "group": "all_errors",
+          "n": 183,
+          "status": "available",
+          "mean_top_probability": 0.6342551012995186,
+          "mean_true_class_probability": 0.2944920765772046,
+          "mean_top_two_margin": 0.32469970521150143,
+          "mean_entropy": 0.7546818891712429
+        },
+        {
+          "group": "high_correct",
+          "n": 97,
+          "status": "available",
+          "mean_top_probability": 0.7955649358148024,
+          "mean_true_class_probability": 0.7955649358148024,
+          "mean_top_two_margin": 0.6021489869759394,
+          "mean_entropy": 0.468098300141576
+        },
+        {
+          "group": "high_to_medium",
+          "n": 25,
+          "status": "available",
+          "mean_top_probability": 0.5965179262675744,
+          "mean_true_class_probability": 0.28347870083217236,
+          "mean_top_two_margin": 0.29345391486532435,
+          "mean_entropy": 0.8568924934932131
+        },
+        {
+          "group": "high_to_low",
+          "n": 1,
+          "status": "suppressed_small_group",
+          "mean_top_probability": null,
+          "mean_true_class_probability": null,
+          "mean_top_two_margin": null,
+          "mean_entropy": null
+        }
+      ],
+      "interpretation": "Descriptive associations only; no causal or clinical inference."
+    },
+    "model_scope_caveat": "ME-04 nested OOF selected C per outer fold; this is not OOF from a single fixed-C=1.0 model and is not the final ME-06 holdout model."
+  },
+  "me06_holdout_aggregate_only": {
+    "source": "reports\\model\\experiments\\hasil_evaluasi_final.json",
+    "n_samples": 160,
+    "class_order": [
+      "rendah",
+      "sedang",
+      "tinggi"
+    ],
+    "confusion_matrix": [
+      [
+        55,
+        12,
+        0
+      ],
+      [
+        11,
+        36,
+        15
+      ],
+      [
+        0,
+        7,
+        24
+      ]
+    ],
+    "macro_f1": 0.7093888567572778,
+    "recall_tinggi": 0.7741935483870968,
+    "precision_tinggi": 0.6153846153846154,
+    "tinggi_as_sedang": 7,
+    "tinggi_as_rendah": 0,
+    "false_positive_tinggi_rendah": 0,
+    "false_positive_tinggi_sedang": 15,
+    "directed_error_pairs": [
+      {
+        "actual": "rendah",
+        "predicted": "sedang",
+        "training_oof_count": 52,
+        "holdout_aggregate_count": 12
+      },
+      {
+        "actual": "rendah",
+        "predicted": "tinggi",
+        "training_oof_count": 2,
+        "holdout_aggregate_count": 0
+      },
+      {
+        "actual": "sedang",
+        "predicted": "rendah",
+        "training_oof_count": 54,
+        "holdout_aggregate_count": 11
+      },
+      {
+        "actual": "sedang",
+        "predicted": "tinggi",
+        "training_oof_count": 49,
+        "holdout_aggregate_count": 15
+      },
+      {
+        "actual": "tinggi",
+        "predicted": "rendah",
+        "training_oof_count": 1,
+        "holdout_aggregate_count": 0
+      },
+      {
+        "actual": "tinggi",
+        "predicted": "sedang",
+        "training_oof_count": 25,
+        "holdout_aggregate_count": 7
+      }
+    ],
+    "bidirectional_error_pairs": [
+      {
+        "classes": [
+          "rendah",
+          "sedang"
+        ],
+        "count": 23
+      },
+      {
+        "classes": [
+          "sedang",
+          "tinggi"
+        ],
+        "count": 22
+      },
+      {
+        "classes": [
+          "rendah",
+          "tinggi"
+        ],
+        "count": 0
+      }
+    ],
+    "sample_level_features_or_predictions": "unavailable in saved ME-06 artifact; holdout was not reopened"
+  },
+  "interpretation": {
+    "causality": "Feature profiles are descriptive and do not establish causes.",
+    "clinical_scope": "Synthetic-data analysis; does not establish clinical validity or real-world generalization.",
+    "use": "May inform human-reviewed prioritization discussions only; not diagnosis or academic decisions.",
+    "overlap_and_uncertainty": "OOF high-to-medium rows have lower mean top probability and top-two margin than correctly predicted high rows; this is consistent with less separated model scores on this synthetic sample, not proof of class overlap in real students."
+  }
+}
