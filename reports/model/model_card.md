@@ -1,9 +1,8 @@
 # Model Card — Mindly Student Stress Risk Classifier `[DRAFT]`
 
-> **Status Dokumen:** **DRAFT (`v0.1-draft` — 6 Desember 2026)**  
+> **Status Dokumen:** **DRAFT (`v0.2-draft` — 12 Desember 2026)**  
 > **Penanggung Jawab:** QA & Ethics Officer (Najla Mutiara Thamrin) — Kelompok 2, S1 Informatika, Fakultas Teknik Universitas Negeri Padang  
 > **Rujukan Tata Kelola & UU PDP:** [`docs/ETHICS.md`](../../docs/ETHICS.md)  
-> **Catatan Pengisian:** Bagian bertanda `[ISI SETELAH EVALUASI FINAL]` wajib diisi secara objektif oleh QA & Ethics Officer bersama Model Engineer setelah model final dan audit *offline* selesai dijalankan. Jangan menuliskan klaim lulus atau aman sebelum bukti uji tersedia.
 
 ---
 
@@ -11,7 +10,7 @@
 
 | Komponen | Keterangan |
 | --- | --- |
-| **Nama & Versi Model** | Mindly Student Stress Risk Classifier (`v0.1-draft`) |
+| **Nama & Versi Model** | Mindly Student Stress Risk Classifier (`v0.2-draft`) |
 | **Tujuan Penggunaan** | Membantu konselor memprioritaskan mahasiswa yang lebih awal ditawarkan layanan konseling berdasarkan indikator gaya hidup dan beban studi. |
 | **Pengguna Utama** | Konselor Unit Layanan Konseling / Klinik Kampus (*human-in-the-loop*; seluruh antrean prioritas wajib ditinjau manusia). |
 | **Penggunaan di Luar Tujuan** | **Bukan alat diagnosis** klinis/medis/psikologis. Dilarang menjadi dasar sanksi atau penilaian akademik, penolakan bantuan, pelabelan publik, maupun keputusan otomatis tanpa tinjauan konselor. |
@@ -26,7 +25,8 @@
 | **Evaluasi Final Holdout ME-06 (160 sampel)** | Macro F1 `0,709389`; recall tinggi `0,774194` (target `0,80` **belum tercapai**); precision tinggi `0,615385`; F1 tinggi `0,685714`; tinggi→rendah `0`; tinggi→sedang `7`; ROC-AUC OVR macro `0,882250`. Evaluasi sekali pada kandidat yang dibekukan; bukan bukti klinis atau generalisasi dunia nyata. |
 | **Confusion Matrix dan Distribusi Prediksi** | Urutan baris/kolom rendah, sedang, tinggi: `[[55,12,0],[11,36,15],[0,7,24]]`. Support aktual: rendah/sedang/tinggi `67/62/31`; jumlah prediksi: `66/55/39`. False positive tinggi dari rendah/sedang `0/15`. |
 | **Classification Report Holdout (P/R/F1)** | Rendah `0,833333 / 0,820896 / 0,827068`; sedang `0,654545 / 0,580645 / 0,615385`; tinggi `0,615385 / 0,774194 / 0,685714`. Macro precision/recall/F1 `0,701088 / 0,725245 / 0,709389`; accuracy `0,718750`. |
-| **Audit Fairness Gender (`QA-01`)** | *Recall* "tinggi" Laki-laki (`L`): `[ISI]` (`n = [ISI]`, positif `= [ISI]`)<br>*Recall* "tinggi" Perempuan (`P`): `[ISI]` (`n = [ISI]`, positif `= [ISI]`)<br>Selisih *recall* & catatan ketidakpastian: `[ISI]` *(Catatan: grup tanpa kasus positif wajib dilaporkan sebagai **tidak terdefinisi**)* |
+| **Audit Fairness Gender (`QA-01`)** | Laki-laki (L): recall "tinggi" = 0,789474 (n = 90, positif aktual = 19, status defined) Perempuan (P): recall "tinggi" = 0,750000 (n = 70, positif aktual = 12, status defined) Ketimpangan & Catatan: selisih absolut recall = 0,039474 dan rasio recall = 0,95 (dihitung offline menggunakan audit_high_risk_recall pada ai/ml/evaluate.py; jenis_kelamin tidak dipakai sebagai fitur latih maupun input aplikasi; k-anonymity dirujuk ke audit QA-02)
+ |
 | **Kontrol Privasi Terpasang** | Persetujuan eksplisit per sesi; bebas nama, NIM, email, dan gender pada aplikasi; jawaban mentah tidak disimpan permanen; identifikasi berbasis UUID acak; probabilitas disimpan pada tabel antrean terpisah khusus peran konselor. |
 | **Dasar Hukum** | UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi & PP No. 33 Tahun 2026 (rincian pada [`docs/ETHICS.md`](../../docs/ETHICS.md); bukan klaim kepatuhan hukum). |
 
@@ -50,7 +50,7 @@
 | **Salah Tafsir Diagnosis** | Pengguna menganggap skor aplikasi sebagai diagnosis medis resmi. | Setiap hasil menampilkan peringatan *"Bukan Diagnosis"* serta kontak layanan konseling kampus. | Diterapkan pada prototipe |
 | **Kebocoran Data Sensitif** | Eksposur status kesehatan mental mahasiswa. | Tanpa nama/NIM; log hanya mencatat UUID, waktu, dan kategori; penguatan OS & *backup* dijadwalkan sebelum produksi. | Sebagian diterapkan |
 | **Identifikasi Ulang (*Re-identification*)** | Pelacakan identitas lewat kombinasi `semester`, `beban_sks`, dan `ipk`. | Audit *k-anonymity* (`QA-02`) serta rencana *binning*/supresi apabila data turunan nyata dipublikasikan. | Dalam audit (`QA-02`) |
-| **Bias Antar Jenis Kelamin** | Ketimpangan deteksi risiko tinggi pada kelompok `L` atau `P`. | Audit *recall* per kelompok dengan ukuran sampel eksplisit dan pelaporan transparan atas kesenjangan yang ditemukan. | Dalam audit (`QA-01`) |
+| **Bias Antar Jenis Kelamin** | Ketimpangan deteksi risiko tinggi pada kelompok `L` atau `P`. | Audit *recall* per kelompok dengan ukuran sampel eksplisit dan pelaporan transparan atas kesenjangan yang ditemukan. | Diaudit pada holdout sintetis (QA-01) |
 | **Penyalahgunaan untuk keputusan** | Skor dianggap diagnosis atau dipakai untuk keputusan akademik. | Dilarang memakai model untuk diagnosis, penilaian/sanksi akademik, penolakan bantuan, atau keputusan otomatis. Setiap prioritas harus ditinjau konselor; tawaran konseling sukarela. | Batas penggunaan prototipe |
 | **Paksaan Layanan** | Mahasiswa merasa diwajibkan mengikuti konseling. | Penawaran bersifat sukarela dan penolakan tidak berdampak pada nilai maupun status akademik. | Diterapkan pada alur |
 | **Kegagalan Pelindungan Data** | Keterlambatan penanganan bila terjadi pelanggaran keamanan data. | Penyusunan SOP notifikasi tertulis maks. **3 x 24 jam** sesuai Pasal 46 UU PDP sebelum deployment nyata. | Belum diterapkan (Pra-produksi) |
@@ -62,4 +62,4 @@
 
 * **Kontak Layanan Konseling Resmi:** `[ISI: dikonfigurasi dan diverifikasi pihak kampus; tim tidak mengarang kontak]`
 * **Penanggung Jawab Model Card:** QA & Ethics Officer Kelompok 2 (Najla Mutiara Thamrin)
-* **Versi Dokumen:** `v0.1-draft` (6 Desember 2026)
+* **Versi Dokumen:** `v0.2-draft` (12 Desember 2026)
