@@ -17,6 +17,16 @@ def test_startup_and_headers(client, path):
     assert "frame-ancestors 'none'" in response.headers["Content-Security-Policy"]
 
 
+def test_home_uses_csp_safe_script_and_base_landmark(client):
+    response = client.get("/")
+    body = response.get_data(as_text=True)
+
+    assert 'src="/static/js/home.js"' in body
+    assert "<script>" not in body
+    assert '<main id="main"' in body
+    assert "script-src 'self';" in response.headers["Content-Security-Policy"]
+
+
 def test_unavailable_and_no_fake_result(client, token, payload, app):
     response = post(client, token, payload)
     assert response.status_code == 503
