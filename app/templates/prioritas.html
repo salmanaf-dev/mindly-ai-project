@@ -176,10 +176,16 @@
                   {% set bar_color = '#16a34a' %}
                 {% endif %}
                 <div class="flex items-center gap-3">
-                  <span style="color: {{ bar_color }};" class="font-bold text-xs w-12">{{ '%.1f'|format(pct) }}%</span>
-                  <div class="w-28 h-2.5 rounded-full bg-cream-200 overflow-hidden">
-                    <div style="width: {{ pct }}%; background-color: {{ bar_color }};" class="h-full rounded-full"></div>
-                  </div>
+                  <span class="font-bold text-xs w-12 {% if row.category == 'tinggi' %}text-red-600{% elif row.category == 'sedang' %}text-orange-600{% else %}text-emerald-600{% endif %}">
+                    {{ '%.1f'|format(pct) }}%
+                  </span>
+                  <progress
+                    value="{{ pct }}"
+                    max="100"
+                    class="w-28 h-2.5 rounded-full overflow-hidden {% if row.category == 'tinggi' %}accent-red-600{% elif row.category == 'sedang' %}accent-orange-600{% else %}accent-emerald-600{% endif %}"
+                  >
+                    {{ '%.1f'|format(pct) }}%
+                  </progress>
                 </div>
               {% else %}
                 <span class="text-xs text-ink-500">— (Data lama sebelum pembaruan)</span>
