@@ -153,3 +153,12 @@ Bootstrap dibantu AI bukan bukti kontribusi individu. Isi hanya pekerjaan nyata 
 - *push* pembaruan `docs/ETHICS.md` dan draf `reports/model/model_card.md`, serta menyiapkan draf 6 skenario uji dan rencana *screenshot* untuk QA-03/QA-04 di `reports/testing/qa_checklist_and_scenarios.md`.
 - **Status:** selesai (QA-02).
 - **File:** `docs/ETHICS.md`, `reports/model/model_card.md`, dan `reports/testing/qa_checklist_and_scenarios.md`.
+
+### QA-03 & QA-04 — Verifikasi fungsional aplikasi, privasi log, & dokumentasi bukti uji
+
+- **Tanggal WIB:** 13 Desember 2026
+- **Ringkasan pekerjaan:** Menguji alur *screening* normal (risiko tinggi & rendah), validasi masukan di luar rentang / kosong, verifikasi penyimpanan log di SQLite (`screening_audit` & `counselor_priority`) bebas identitas langsung, serta pengujian akses dan urutan antrean `/prioritas` menggunakan akun konselor (`konselorjiya`) dan penyusunan bukti tangkapan layar data sintetis pada laporan teknis.
+- **Cakupan & penyesuaian:** Simulasi *error* `503` manual ditiadakan/tidak dijadikan hambatan rilis, sementara pengujian interaktif *chatbot* / *knowledge base* menyesuaikan tahap kelengkapan *knowledge base* yang masih berjalan.
+- **Git:** Di-*commit* dan di-*push* ke *branch* `development` (`c793ad6`).
+- **Status:** **FINAL** — Verifikasi aplikasi utama (`QA-03` & `QA-04`) selaras dengan hasil pengujian pada laporan teknis L6 (`Tabel 5.2` dan `Gambar 5.4a`–`5.4f`).
+- **File:** `qa_checklist_and_scenarios.md`, `reports/ethics/ethics_and_fairness_audit.md`, dan `Laporan_Teknis_Mindly_Kel02_AI.docx`.
