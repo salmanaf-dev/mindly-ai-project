@@ -37,13 +37,11 @@ def _extractive_fallback(hits: list[dict], sources: list[dict]) -> tuple[str, li
 
 
 def answer_question(question: str, retriever=None, client=None) -> dict:
-    """Standalone, opt-in informational boundary. No screening context or conversation storage."""
+    """Chat with optional reviewed context. No screening context or conversation storage."""
 
     def result(answer, sources=()):
         return {"answer": safe_answer(answer), "sources": list(sources)}
 
-    if os.getenv("RAG_ENABLED", "true").lower() not in ("true", "1"):
-        return result("Mindly Assistant belum diaktifkan.")
     blocked = blocked_reply(question)
     if blocked:
         return result(blocked)
@@ -51,9 +49,16 @@ def answer_question(question: str, retriever=None, client=None) -> dict:
     if greeting:
         return result(greeting)
     try:
-        hits = retriever.search(question) if retriever is not None else []
+        rag_enabled = os.getenv("RAG_ENABLED", "true").lower() in ("true", "1")
+        hits = retriever.search(question) if rag_enabled and retriever is not None else []
         if not hits:
-            return result(UNVERIFIED)
+            try:
+                answer = (client if client is not None else ChatClient()).chat(
+                    question, reference_data=""
+                )
+            except LLMError:
+                return result(UNVERIFIED)
+            return result(answer if not unsafe_claim(answer) else UNVERIFIED)
         validate_records(hits)
         if any(contains_instructions(row["text"]) for row in hits):
             return result(UNVERIFIED)
@@ -80,7 +85,14 @@ def answer_question(question: str, retriever=None, client=None) -> dict:
         cited = set(re.findall(r"\[(S\d+)\]", answer))
         allowed = {source["id"] for source in sources}
         if not cited or not cited <= allowed or unsafe_claim(answer):
-            return result(UNVERIFIED)
+            fallback_answer, fallback_sources = _extractive_fallback(hits, sources)
+            return result(fallback_answer, fallback_sources)
         return result(answer, [source for source in sources if source["id"] in cited])
     except (OSError, ValueError, KeyError, TypeError, IndexError):
-        return result(UNVERIFIED)
+        try:
+            answer = (client if client is not None else ChatClient()).chat(
+                question, reference_data=""
+            )
+        except LLMError:
+            return result(UNVERIFIED)
+        return result(answer if not unsafe_claim(answer) else UNVERIFIED)

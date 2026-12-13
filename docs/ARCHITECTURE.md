@@ -305,7 +305,8 @@ retain controlled503. Artifact replacements require server restart. Test mocks r
 
 LLM: stdlib OpenAI-compatible client, env configuration, disabled default, bounded timeout,
 safe timeout/auth/rate-limit/unavailable/invalid-response errors, no redirects/retries,
-no provider/model/key hardcoded. No dependency added and no live call made.
+no provider/model/key hardcoded. LLM receives only general question and optionally retrieved
+public references; a missing KB hit uses conversation mode without source citations.
 
 RAG: source-reviewed public Markdown loading, bounded overlapping chunks, local sklearn
 HashingVectorizer embeddings, NumPy cosine retrieval, atomic JSON vector storage, context
@@ -317,8 +318,9 @@ LLM/RAG never imported or called by screening routes. No questionnaire, screenin
 student identity, counseling record or conversation history automatically sent or stored.
 Guards reject obvious sensitive/clinical inputs, common document injection patterns and
 unsafe output claims; references stay untrusted quoted data beneath fixed policy.
-Unverified retrieval/provider/output gives explicit refusal, not fabricated answers.
-Assistant has no public route/UI; guards are not a complete production safety guarantee.
+Provider failure gives an explicit safe response. Invalid/unsafe/missing-citation model output
+falls back to a cited extract when retrieved KB exists. Assistant route excludes screening
+context and persists no chat content; guards are not a complete production safety guarantee.
 
 ## Actual validation
 

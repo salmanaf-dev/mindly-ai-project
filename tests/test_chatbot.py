@@ -38,11 +38,11 @@ def test_chatbot_page_and_api_use_local_rag(client, token, monkeypatch):
     assert b"Mindly Assistant" in response.data
 
 
-def test_chatbot_service_disabled_or_missing_index(monkeypatch, tmp_path):
+def test_chatbot_service_missing_index_fails_safely_when_llm_is_disabled(monkeypatch, tmp_path):
     from app.services.chatbot import answer
 
     monkeypatch.setenv("RAG_ENABLED", "false")
-    assert "belum diaktifkan" in answer("Dukungan mahasiswa?")["answer"]
+    assert UNVERIFIED in answer("Dukungan mahasiswa?")["answer"]
     monkeypatch.setenv("RAG_ENABLED", "true")
     monkeypatch.setattr(
         "app.services.chatbot.LocalRetriever", lambda path: LocalRetriever(tmp_path / "absent.json")
@@ -286,11 +286,13 @@ class StubClient:
         return self.answer
 
 
-def test_explicitly_disabled(monkeypatch, records):
+def test_rag_disabled_uses_general_llm_mode(monkeypatch, records):
     monkeypatch.setenv("RAG_ENABLED", "false")
-    client = StubClient("should not be used")
+    client = StubClient("Halo dari model.")
     result = answer_question("Dukungan mahasiswa?", StubRetriever(records), client)
-    assert "belum diaktifkan" in result["answer"] and client.calls == []
+    assert result["sources"] == []
+    assert result["answer"].startswith("Halo dari model.")
+    assert client.calls == [("Dukungan mahasiswa?", "")]
 
 
 @pytest.mark.parametrize(
@@ -323,10 +325,13 @@ def test_context_injection_rejected(monkeypatch, records):
         "I am monitoring you [S1]",
     ],
 )
-def test_unverified_or_unsafe_output(monkeypatch, records, answer):
+def test_invalid_model_output_uses_cited_rag_fallback(monkeypatch, records, answer):
     monkeypatch.setenv("RAG_ENABLED", "true")
     result = answer_question("Dukungan mahasiswa?", StubRetriever(records), StubClient(answer))
-    assert UNVERIFIED in result["answer"] and result["sources"] == []
+    assert result["answer"].startswith("Berdasarkan TEST ONLY document [S1]:")
+    assert result["sources"] == [
+        {"id": "S1", "url": records[0]["source"], "title": records[0]["title"]}
+    ]
 
 
 def test_cited_answer_and_missing_retrieval(monkeypatch, records):
@@ -338,4 +343,8 @@ def test_cited_answer_and_missing_retrieval(monkeypatch, records):
     ]
     assert "bukan diagnosis" in result["answer"]
     assert json.loads(client.calls[0][1])[0]["id"] == "S1"
-    assert UNVERIFIED in answer_question("Dukungan mahasiswa?")["answer"]
+    general = StubClient("Jawaban umum dari model.")
+    result = answer_question("Pertanyaan umum", StubRetriever([]), general)
+    assert result["sources"] == []
+    assert result["answer"].startswith("Jawaban umum dari model.")
+    assert general.calls == [("Pertanyaan umum", "")]
