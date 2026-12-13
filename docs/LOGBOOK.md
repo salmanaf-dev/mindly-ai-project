@@ -154,7 +154,7 @@ Bootstrap dibantu AI bukan bukti kontribusi individu. Isi hanya pekerjaan nyata 
 - **Status:** selesai (QA-02).
 - **File:** `docs/ETHICS.md`, `reports/model/model_card.md`, dan `reports/testing/qa_checklist_and_scenarios.md`.
 
-### QA-03 & QA-04 — Verifikasi fungsional aplikasi, privasi log, & dokumentasi bukti uji
+## QA-03 & QA-04 — Verifikasi fungsional aplikasi, privasi log, & dokumentasi bukti uji
 
 - **Tanggal WIB:** 13 Desember 2026
 - **Ringkasan pekerjaan:** Menguji alur *screening* normal (risiko tinggi & rendah), validasi masukan di luar rentang / kosong, verifikasi penyimpanan log di SQLite (`screening_audit` & `counselor_priority`) bebas identitas langsung, serta pengujian akses dan urutan antrean `/prioritas` menggunakan akun konselor (`konselorjiya`) dan penyusunan bukti tangkapan layar data sintetis pada laporan teknis.
