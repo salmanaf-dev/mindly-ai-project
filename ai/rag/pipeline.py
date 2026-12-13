@@ -42,7 +42,7 @@ def answer_question(question: str, retriever=None, client=None) -> dict:
     def result(answer, sources=()):
         return {"answer": safe_answer(answer), "sources": list(sources)}
 
-    if os.getenv("RAG_ENABLED", "false").lower() not in ("true", "1"):
+    if os.getenv("RAG_ENABLED", "true").lower() not in ("true", "1"):
         return result("Mindly Assistant belum diaktifkan.")
     blocked = blocked_reply(question)
     if blocked:

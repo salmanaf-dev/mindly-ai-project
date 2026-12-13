@@ -82,13 +82,16 @@ Keep password hashing, CSRF, secure sessions, authorization, no-store, environme
 No invented official contacts. Only synthetic demos until real-data governance/consent approved.
 Counseling refusal has no academic consequence; outputs always non-diagnostic.
 
-LLM_ENABLED and RAG_ENABLED default false. No hardcoded API keys/provider/models.
+LLM_ENABLED defaults false; RAG_ENABLED defaults true for the reviewed local public KB.
+The ignored root .env may explicitly configure local LLM use; environment variables override
+it. No hardcoded API keys/provider/models.
 Screening code must not import or send data to assistant. No student data in KB/vector store.
 Only actual sourced public documents with named human review; retrieved text is untrusted
 data, never system instructions. No invented answers/sources on missing retrieval/provider.
 No diagnosis, clinical labeling, medication advice, counseling replacement or emergency
-monitoring claims. Starter regex guards do not establish production safety; no public chatbot conversation
-endpoint until human review, broader tests and privacy process. Never log chat content by default.
+monitoring claims. Public chatbot endpoint is permitted for reviewed local public KB with
+CSRF, input limits, safe rendering, source citations, and no chat logging. External LLM
+use remains opt-in after provider/privacy review. Never log chat content by default.
 
 ## QA, workflow and Definition of Done
 

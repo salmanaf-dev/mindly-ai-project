@@ -1,6 +1,4 @@
 """Run Flask, initialize local storage, manage counselor accounts, or smoke-test."""
-from dotenv import load_dotenv
-load_dotenv()
 import argparse
 import secrets
 from getpass import getpass

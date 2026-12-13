@@ -36,7 +36,7 @@
             <span
               class="px-2 py-0.5 rounded-full bg-sage-500/15 text-sage-700 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider leading-none"
             >
-              RAG + LLM Aktif
+              RAG Aktif
             </span>
             <span
               class="hidden xs:inline-block px-2 py-0.5 rounded-full bg-cream-200 text-ink-600 text-[9px] sm:text-[10px] font-bold leading-none"
@@ -96,39 +96,12 @@
           class="bg-cream-100 border border-cream-200 text-ink-800 px-4 py-3.5 rounded-2xl rounded-tl-sm max-w-[88%] space-y-3"
         >
           <p class="font-medium">
-            Halo! Saya Mindly Assistant. Pilih salah satu pertanyaan umum di bawah atau ketik pertanyaanmu seputar layanan konseling UNP dan kesejahteraan mahasiswa:
+            Halo! Tanyakan layanan konseling UNP atau kesejahteraan mahasiswa.
           </p>
-
-          <!-- 3 Pilihan Pertanyaan Umum (Quick Prompts) -->
-          <div id="quick-prompts" class="flex flex-col gap-2 pt-0.5">
-            <button
-              type="button"
-              data-prompt="Bagaimana cara mengakses layanan konseling di UNP?"
-              class="quick-prompt-btn text-left px-3.5 py-2 rounded-xl bg-white hover:bg-sage-600 hover:text-white text-ink-800 border border-cream-200 text-xs font-medium transition shadow-2xs cursor-pointer"
-            >
-              1. Bagaimana cara mengakses layanan konseling di UNP?
-            </button>
-            <button
-              type="button"
-              data-prompt="Kapan jadwal operasional dan kontak resmi layanan BK UNP?"
-              class="quick-prompt-btn text-left px-3.5 py-2 rounded-xl bg-white hover:bg-sage-600 hover:text-white text-ink-800 border border-cream-200 text-xs font-medium transition shadow-2xs cursor-pointer"
-            >
-              2. Kapan jadwal operasional dan kontak resmi layanan BK UNP?
-            </button>
-            <button
-              type="button"
-              data-prompt="Apa saja langkah praktis saat merasa tertekan atau cemas?"
-              class="quick-prompt-btn text-left px-3.5 py-2 rounded-xl bg-white hover:bg-sage-600 hover:text-white text-ink-800 border border-cream-200 text-xs font-medium transition shadow-2xs cursor-pointer"
-            >
-              3. Apa saja langkah praktis saat merasa tertekan atau cemas?
-            </button>
-          </div>
-
-          <noscript>
-            <p class="text-amber-800 text-xs font-medium">
-              Percakapan belum diaktifkan karena JavaScript browser nonaktif.
-            </p>
-          </noscript>
+          <p class="text-ink-500 text-xs">
+            Jawaban memakai dokumen publik yang sudah ditinjau; bukan diagnosis
+            atau pengganti konselor.
+          </p>
         </div>
       </div>
     </div>
@@ -138,7 +111,7 @@
       class="shrink-0 p-3 sm:p-4 bg-cream-50/90 border-t border-cream-200"
     >
       <div
-        class="flex items-center justify-between gap-2 bg-white pl-4 pr-1.5 py-1.5 rounded-full border border-cream-200 focus-within:border-sage-600 transition shadow-2xs"
+        class="flex items-center justify-between gap-2 bg-white pl-4 pr-1.5 py-1.5 rounded-full border border-cream-200 shadow-2xs"
       >
         <label for="chat-input" class="sr-only">Tulis pertanyaan untuk Mindly Assistant</label>
         <input
@@ -146,14 +119,13 @@
           type="text"
           maxlength="500"
           autocomplete="off"
-          placeholder="Tanyakan layanan konseling UNP atau edukasi stres..."
+          placeholder="Tanyakan layanan konseling UNP..."
           class="w-full bg-transparent text-xs sm:text-sm text-ink-800 placeholder:text-ink-500 focus:outline-none"
         />
         <button
           id="chat-send-btn"
           type="button"
           class="w-8 h-8 rounded-full bg-sage-600 hover:bg-sage-700 disabled:opacity-50 text-white flex items-center justify-center text-xs font-bold shrink-0 transition cursor-pointer"
-          title="Kirim pertanyaan"
           aria-label="Kirim pertanyaan"
         >
           &rarr;

@@ -34,7 +34,7 @@ def create_app(test_config=None):
         static_url_path="/static",
         instance_path=str(ROOT / "instance"),
     )
-    app.config.from_mapping(settings())
+    app.config.from_mapping(settings(load_env=test_config is None))
     if test_config:
         app.config.update(test_config)
     if not app.config["SECRET_KEY"]:

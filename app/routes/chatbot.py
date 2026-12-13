@@ -7,7 +7,6 @@ bp = Blueprint("chatbot", __name__)
 
 @bp.get("/chatbot")
 def page():
-    # Informational page; live chat runs via /api/chatbot with human-approved RAG + guardrails.
     return render_template("chatbot.html")
 
 
@@ -21,9 +20,4 @@ def api_chat():
         return jsonify({"error": "Pertanyaan maksimal 500 karakter."}), 400
 
     result = get_chatbot_answer(question)
-    return jsonify(
-        {
-            "answer": result.get("answer", ""),
-            "sources": result.get("sources", []),
-        }
-    )
+    return jsonify({"answer": result["answer"], "sources": result["sources"]})

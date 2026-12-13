@@ -1,14 +1,15 @@
 # Optional Mindly Assistant foundation
 
-Classification is primary academic deliverable. GET /chatbot displays an informational
-status page only; no conversation form or POST endpoint is available.
+Classification is primary academic deliverable. GET /chatbot provides a public
+conversation UI and POST /api/chatbot answers general questions from reviewed local KB.
 Existing screening runs with no LLM key and never imports assistant modules.
 No real provider call, medical source, approved knowledge document or clinical result
 is created by this refactor. Both features default **disabled**.
 
 ## Configuration
 
-Export environment variables explicitly; `.env` is not auto-loaded.
+Set configuration in ignored root `.env` or export environment variables explicitly.
+Environment variables override `.env`; neither values nor chat content are logged.
 
 | Variable | Default / meaning |
 |---|---|
@@ -19,7 +20,7 @@ Export environment variables explicitly; `.env` is not auto-loaded.
 | LLM_TEMPERATURE | .2, finite0–2 |
 | LLM_MAX_TOKENS | 512, integer1–4096 |
 | LLM_TIMEOUT | 15 seconds, finite(0,120] |
-| RAG_ENABLED | false; retrieval/answer pipeline explicit opt-in |
+| RAG_ENABLED | true; set false to disable local retrieval/answer pipeline |
 
 Remote URLs require HTTPS; HTTP accepted only for localhost loopback development.
 No redirects or automatic retries; no implicit provider/model defaults. ChatClient.chat(question,
@@ -81,7 +82,7 @@ output claims are refused. No external retrieval tools, system-role documents or
 
 These guards are starter controls, not complete PII detection, prompt-injection protection,
 medical-safety certification or factual entailment verification. Citation presence alone cannot
-prove a claim is supported. Output is plain text data, not trusted HTML. Keep conversation endpoint absent
-until Najla reviews broader multilingual/adversarial tests and Fajar adds explicit user consent,
-abuse controls and safe rendering. Firdaus verifies provider behavior; Annisa curates actual
-sources. Sensitive student support workflows remain outside external LLM processing by default.
+prove a claim is supported. Output is plain text data, not trusted HTML. Public conversation
+uses only reviewed local KB, CSRF, input limits, safe rendering, and no chat logging. External
+LLM use still requires provider/privacy review. Firdaus verifies provider behavior; Annisa
+curates actual sources. Sensitive student support workflows remain outside external LLM processing.

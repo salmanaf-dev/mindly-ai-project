@@ -1,5 +1,6 @@
 import io
 import json
+import os
 from dataclasses import replace
 from types import SimpleNamespace
 from urllib.error import HTTPError, URLError
@@ -13,9 +14,10 @@ from ai.llm.safety import UNVERIFIED
 from ai.rag.ingest import chunk_text, load_documents
 from ai.rag.pipeline import answer_question
 from ai.rag.retriever import LocalRetriever, save_store
+from app.config import load_env_file
 
 
-def test_chatbot_page_never_calls_provider(client, token, monkeypatch):
+def test_chatbot_page_and_api_use_local_rag(client, token, monkeypatch):
     monkeypatch.setenv("LLM_ENABLED", "true")
     monkeypatch.setenv("RAG_ENABLED", "true")
 
@@ -25,15 +27,21 @@ def test_chatbot_page_never_calls_provider(client, token, monkeypatch):
     monkeypatch.setattr("ai.llm.client.build_opener", forbidden)
     response = client.get("/chatbot")
     assert response.status_code == 200
-    assert b"Percakapan belum diaktifkan" in response.data
+    assert b"RAG Aktif" in response.data
     assert b"<form" not in response.data
-    assert client.post("/chatbot", headers={"X-CSRFToken": token()}).status_code == 405
+    response = client.post(
+        "/api/chatbot",
+        json={"question": "halo"},
+        headers={"X-CSRFToken": token()},
+    )
+    assert response.status_code == 200
+    assert b"Mindly Assistant" in response.data
 
 
 def test_chatbot_service_disabled_or_missing_index(monkeypatch, tmp_path):
     from app.services.chatbot import answer
 
-    monkeypatch.delenv("RAG_ENABLED", raising=False)
+    monkeypatch.setenv("RAG_ENABLED", "false")
     assert "belum diaktifkan" in answer("Dukungan mahasiswa?")["answer"]
     monkeypatch.setenv("RAG_ENABLED", "true")
     monkeypatch.setattr(
@@ -90,6 +98,16 @@ def test_environment_config(monkeypatch):
     assert loaded.model == "configured-model" and loaded.max_tokens == 256
     assert loaded.temperature == 0.4 and loaded.timeout == 3
     assert "test-secret" not in repr(loaded)
+
+
+def test_env_file_loads_missing_values_without_overriding_environment(monkeypatch, tmp_path):
+    path = tmp_path / ".env"
+    path.write_text("LLM_ENABLED=true\nLLM_API_KEY='from-file'\n", encoding="utf-8")
+    monkeypatch.delenv("LLM_ENABLED", raising=False)
+    monkeypatch.setenv("LLM_API_KEY", "from-environment")
+    load_env_file(path)
+    assert os.environ["LLM_ENABLED"] == "true"
+    assert os.environ["LLM_API_KEY"] == "from-environment"
 
 
 @pytest.mark.parametrize(
@@ -268,8 +286,8 @@ class StubClient:
         return self.answer
 
 
-def test_disabled_by_default(monkeypatch, records):
-    monkeypatch.delenv("RAG_ENABLED", raising=False)
+def test_explicitly_disabled(monkeypatch, records):
+    monkeypatch.setenv("RAG_ENABLED", "false")
     client = StubClient("should not be used")
     result = answer_question("Dukungan mahasiswa?", StubRetriever(records), client)
     assert "belum diaktifkan" in result["answer"] and client.calls == []
