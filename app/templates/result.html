@@ -1,48 +1,175 @@
 {% extends "base.html" %} {% block title %}Hasil Skrining — Mindly{% endblock %}
 {% block content %}
-<div class="max-w-2xl mx-auto w-full px-4 py-10 flex-1 flex items-center">
+<div class="max-w-3xl mx-auto w-full px-4 py-10 flex-1 flex items-center">
   <article
-    class="w-full bg-cream-50 rounded-3xl p-6 sm:p-10 shadow-sm border border-cream-200 space-y-6"
+    class="w-full bg-cream-50 rounded-3xl p-6 sm:p-10 shadow-sm border border-cream-200 space-y-8"
   >
-    <!-- Header Hasil -->
-    <div class="space-y-2 border-b border-cream-200 pb-5">
-      <p class="text-xs font-semibold text-ink-500 uppercase tracking-wider">
+    <!-- Header Hasil (Centered ala Referensi) -->
+    <div class="text-center space-y-2 max-w-xl mx-auto">
+      <p
+        class="text-[11px] font-semibold text-ink-500 uppercase tracking-widest"
+      >
         Hasil Pribadi &middot; {{ result.model_version }}
       </p>
       <h1
-        class="text-2xl sm:text-3xl font-bold tracking-tight {% if result.category == 'tinggi' %}text-terra-500{% elif result.category == 'sedang' %}text-amber-600{% else %}text-sage-600{% endif %}"
+        class="text-2xl sm:text-4xl font-bold tracking-tight {% if result.category == 'tinggi' %}text-terra-500{% elif result.category == 'sedang' %}text-amber-600{% else %}text-sage-600{% endif %}"
       >
         Indikasi risiko {{ result.category }}
       </h1>
-      <p class="text-sm text-ink-800 leading-relaxed pt-1">
+      <p class="text-sm text-ink-500 leading-relaxed pt-1">
         {{ result.referral_message }}
       </p>
     </div>
 
-    <!-- Distribusi Probabilitas -->
-    <div class="space-y-3">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-ink-500">
-        Rincian Probabilitas Klasifikasi
-      </h2>
-      <dl class="space-y-3 bg-white p-5 rounded-2xl border border-cream-200">
-        {% for label, probability in result.probabilities.items() %}
-        <div class="space-y-1">
-          <div class="flex items-center justify-between text-xs font-semibold">
-            <dt class="text-ink-800">{{ label|capitalize }}</dt>
-            <dd class="text-ink-500">
-              {{ '%.1f'|format(probability * 100) }}%
-            </dd>
-          </div>
-          <progress
-            value="{{ '%.1f'|format(probability * 100) }}"
-            max="100"
-            class="w-full h-2 rounded-full overflow-hidden {% if label == 'tinggi' %} accent-terra-400 {% elif label == 'sedang' %} accent-amber-500 {% else %} accent-sage-500 {% endif %}"
+    <!-- 3 Diagram Bulat Probabilitas Klasifikasi (SVG Circular Progress Ring) -->
+    <div class="pt-2">
+      <h2 class="sr-only">Rincian Probabilitas Klasifikasi</h2>
+      <dl class="grid grid-cols-3 gap-3 sm:gap-8 max-w-xl mx-auto text-center">
+        {% set circumference = 213.63 %} {% for label, probability in
+        result.probabilities.items() %} {% set pct = (probability * 100) %} {%
+        set dash_offset = circumference - (circumference * probability) %}
+        <div class="flex flex-col items-center space-y-3">
+          <!-- Label Atas (Uppercase tracked ala referensi) -->
+          <dt
+            class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.14em] text-ink-500 min-h-[2rem] flex items-center justify-center"
           >
-            {{ '%.1f'|format(probability * 100) }}%
-          </progress>
+            Risiko {{ label }}
+          </dt>
+
+          <!-- Cincin SVG + Ikon di Tengah -->
+          <div
+            class="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center"
+          >
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80">
+              <!-- Track Abu-abu Lembut -->
+              <circle
+                cx="40"
+                cy="40"
+                r="34"
+                fill="none"
+                stroke="#EAE6DF"
+                stroke-width="6"
+              />
+              <!-- Progress Cincin -->
+              <circle
+                cx="40"
+                cy="40"
+                r="34"
+                fill="none"
+                stroke="{% if label == 'tinggi' %}#E07A5F{% elif label == 'sedang' %}#D97706{% else %}#10B981{% endif %}"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="{{ circumference }}"
+                stroke-dashoffset="{{ '%.2f'|format(dash_offset) }}"
+              />
+            </svg>
+
+            <!-- Ikon di Dalam Lingkaran -->
+            <div
+              class="absolute inset-0 flex items-center justify-center text-ink-800"
+            >
+              {% if label == 'rendah' %}
+              <!-- Ikon Hati (Kesejahteraan) -->
+              <svg
+                class="w-6 h-6 sm:w-7 sm:h-7 text-emerald-600"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+                />
+              </svg>
+              {% elif label == 'sedang' %}
+              <!-- Ikon Petir / Energi -->
+              <svg
+                class="w-6 h-6 sm:w-7 sm:h-7 text-amber-600"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
+                />
+              </svg>
+              {% else %}
+              <!-- Ikon Matahari / Kewaspadaan -->
+              <svg
+                class="w-6 h-6 sm:w-7 sm:h-7 text-terra-500"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+                />
+              </svg>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Skor Persentase di Bawah Lingkaran -->
+          <dd
+            class="text-xl sm:text-2xl font-semibold text-ink-800 tracking-tight"
+          >
+            {{ '%.1f'|format(pct) }}%
+          </dd>
         </div>
         {% endfor %}
       </dl>
+    </div>
+
+    <!-- Subtitle Pengantar Faktor -->
+    <p
+      class="text-center text-sm sm:text-base text-ink-800/80 font-medium pt-1"
+    >
+      Tingkatkan kesejahteraan mentalmu dengan memperhatikan faktor-faktor
+      berikut.
+    </p>
+
+    <!-- Kartu Pill Faktor Gaya Hidup & Akademik (Ala Referensi Bawah) -->
+    <div
+      class="bg-white p-5 sm:p-6 rounded-2xl border border-cream-200 space-y-3.5 shadow-2xs"
+    >
+      <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-500">
+        Faktor Gaya Hidup & Akademik
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span
+          class="px-3.5 py-1.5 rounded-full bg-cream-100 border border-cream-200 text-xs font-medium text-ink-800"
+        >
+          Kualitas & Durasi Tidur
+        </span>
+        <span
+          class="px-3.5 py-1.5 rounded-full bg-cream-100 border border-cream-200 text-xs font-medium text-ink-800"
+        >
+          Aktivitas Fisik & Olahraga
+        </span>
+        <span
+          class="px-3.5 py-1.5 rounded-full bg-cream-100 border border-cream-200 text-xs font-medium text-ink-800"
+        >
+          Durasi Layar Harian
+        </span>
+        <span
+          class="px-3.5 py-1.5 rounded-full bg-cream-100 border border-cream-200 text-xs font-medium text-ink-800"
+        >
+          Manajemen Beban SKS
+        </span>
+        <span
+          class="px-3.5 py-1.5 rounded-full bg-cream-100 border border-cream-200 text-xs font-medium text-ink-800"
+        >
+          Dukungan Sosial
+        </span>
+      </div>
     </div>
 
     <!-- Informasi Kontak & Etika -->

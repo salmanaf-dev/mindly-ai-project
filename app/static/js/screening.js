@@ -39,6 +39,14 @@ document.addEventListener("DOMContentLoaded", () => {
           errorBox.classList.remove("hidden");
           return false;
         }
+      } else if (input.type === "checkbox") {
+        if (!input.checked) {
+          errorBox.textContent =
+            "Silakan centang persetujuan sukarela terlebih dahulu sebelum mengirim.";
+          errorBox.classList.remove("hidden");
+          input.focus();
+          return false;
+        }
       } else if (!input.value.trim() || !input.checkValidity()) {
         errorBox.textContent =
           "Pastikan semua kolom pada langkah ini sudah diisi dengan benar.";
@@ -60,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ind.classList.toggle("opacity-50", s > currentStep);
       dot.className =
         s <= currentStep
-          ? "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-terra-400 text-white shrink-0"
+          ? "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-sage-600 text-white shrink-0"
           : "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-cream-200 text-ink-800 shrink-0";
     });
 
@@ -85,7 +93,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Cegah tombol Enter me-reload halaman / balik ke tahap 1
+  form.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") {
+      e.preventDefault();
+      if (currentStep < steps.length) {
+        btnNext.click();
+      } else {
+        btnSubmit.click();
+      }
+    }
+  });
+
   form.addEventListener("submit", (e) => {
-    if (!validateStep(currentStep)) e.preventDefault();
+    if (currentStep < steps.length) {
+      e.preventDefault();
+      if (validateStep(currentStep)) {
+        currentStep++;
+        updateUI();
+      }
+      return;
+    }
+
+    if (!validateStep(currentStep)) {
+      e.preventDefault();
+    }
   });
 });

@@ -712,9 +712,65 @@ def analyze_saved_oof_errors(
 
 
 def audit_high_risk_recall(y_true, y_pred, offline_gender):
-    """TODO QA-01 / Najla: recall high for L/P, group and positive sample counts, disparity.
+    """Audit high-risk ('tinggi') recall per offline gender group ('L' and 'P')."""
+    y_true_arr = np.asarray(y_true)
+    y_pred_arr = np.asarray(y_pred)
+    gender_arr = np.asarray(offline_gender)
 
-    Acceptance: zero-positive groups reported undefined, not perfect recall;
-    no gender used in inference; k-anonymity review kept in docs/ETHICS.md.
-    """
-    raise NotImplementedError("QA-01 / Najla: audit fairness offline, bukan input aplikasi.")
+    if not (len(y_true_arr) == len(y_pred_arr) == len(gender_arr)) or len(y_true_arr) == 0:
+        raise ValueError("y_true, y_pred, dan offline_gender harus memiliki panjang sama dan tidak kosong.")
+
+    allowed_labels = set(CLASS_LABELS)
+    if not set(y_true_arr).issubset(allowed_labels) or not set(y_pred_arr).issubset(allowed_labels):
+        raise ValueError("Label y_true dan y_pred harus berada pada kelas kontrak.")
+
+    target_groups = ("L", "P")
+    if not set(gender_arr).issubset(set(target_groups)):
+        raise ValueError("offline_gender hanya boleh berisi nilai 'L' atau 'P'.")
+
+    groups_summary = {}
+    defined_recalls = {}
+
+    for group in target_groups:
+        mask = gender_arr == group
+        n_group = int(np.sum(mask))
+        actual_high_mask = mask & (y_true_arr == "tinggi")
+        n_high = int(np.sum(actual_high_mask))
+
+        if n_high == 0:
+            recall_value = None
+            status = "undefined_no_positive"
+        else:
+            tp_high = int(np.sum(actual_high_mask & (y_pred_arr == "tinggi")))
+            recall_value = float(tp_high / n_high)
+            status = "defined"
+            defined_recalls[group] = recall_value
+
+        groups_summary[group] = {
+            "n_group": n_group,
+            "n_high": n_high,
+            "recall_tinggi": recall_value,
+            "status": status,
+        }
+
+    if len(defined_recalls) == 2:
+        recall_l = defined_recalls["L"]
+        recall_p = defined_recalls["P"]
+        disparity_abs = float(abs(recall_l - recall_p))
+        max_recall = max(recall_l, recall_p)
+        min_recall = min(recall_l, recall_p)
+        disparity_ratio = float(min_recall / max_recall) if max_recall > 0 else None
+    else:
+        disparity_abs = None
+        disparity_ratio = None
+
+    return {
+        "target_class": "tinggi",
+        "groups": groups_summary,
+        "disparity_abs": disparity_abs,
+        "disparity_ratio": disparity_ratio,
+        "notes": (
+            "Audit fairness offline; gender bukan fitur/input aplikasi. "
+            "Grup tanpa kasus positif 'tinggi' dilaporkan tidak terdefinisi."
+        ),
+    }

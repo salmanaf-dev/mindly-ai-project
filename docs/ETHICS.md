@@ -35,7 +35,25 @@ Penjelasan UU PDP menegaskan bahwa pemrosesan data spesifik berpotensi menimbulk
 
 ---
 
-## 2. Rancangan Lembar Persetujuan Mahasiswa `[DRAFT — OPSIONAL / BELUM UNTUK PRODUKSI]`
+## 2. Tata Kelola Audit Keadilan (*Fairness*) Offline dan *k-Anonymity* (`QA-01`)
+
+### 2.1 Prinsip Pemisahan Atribut Sensitif dan Evaluasi *Offline*
+* **Tidak Digunakan pada Inferensi:** Atribut `jenis_kelamin` (`"L"` dan `"P"`) tidak dikumpulkan melalui antarmuka kuesioner aplikasi maupun dijadikan fitur masukan model prediksi risiko stres.
+* **Audit *Offline* Berbasis Label dan Prediksi Final:** Evaluasi kesetaraan dilakukan secara *offline* menggunakan fungsi `audit_high_risk_recall(...)` pada `ai/ml/evaluate.py` dengan memasangkan label aktual, prediksi final model, dan atribut `jenis_kelamin` terpisah dari dataset evaluasi.
+* **Metrik Fokus (*High-Risk Recall*):** Audit memfokuskan pengukuran pada *recall* kelas risiko `"tinggi"` untuk masing-masing kelompok (`"L"` dan `"P"`), ukuran anggota kelompok (`n_total`), jumlah kasus positif aktual (`n_high`), selisih absolut disparitas (`disparity_abs`), serta rasio disparitas (`disparity_ratio`).
+
+### 2.2 Penanganan Kelompok Tanpa Kasus Positif (*Zero-Positive Edge Case*)
+* Apabila suatu kelompok tidak memiliki kasus positif aktual pada kelas `"tinggi"` (`n_high == 0`), nilai *recall* kelompok tersebut tidak dipaksakan menjadi `0.0` maupun `1.0`, melainkan dilaporkan sebagai **`None` (tidak terdefinisi)** dengan status eksplisit `undefined_no_positive` pada perhitungan disparitas.
+* Pendekatan ini mencegah kesimpulan bias semu (*false disparity*) yang muncul akibat pembagian dengan nol atau ketiadaan sampel positif pada subkelompok evaluasi.
+
+### 2.3 Tinjauan *k-Anonymity* dan Batasan Ukuran Sampel
+* **Perlindungan Identitas (*k-Anonymity* & Pseudonimisasi):** Setiap catatan evaluasi maupun antrean *screening* tidak memuat pengenal langsung (nama, NIM, email, maupun nomor telepon) dan hanya menggunakan kode acak (UUID) atau indeks sintetis sehingga kombinasi atribut yang tersisa tidak dapat dikaitkan kembali ke individu tertentu.
+* **Ambang Interpretasi Kelompok Kecil:** Hasil audit *fairness* per subkelompok hanya ditafsirkan sebagai indikator kecenderungan apabila ukuran kelompok dan jumlah kasus positif memenuhi batas minimum analisis (*k-anonymity* dan kecukupan sampel statistik). Apabila jumlah anggota atau kasus positif suatu kelompok terlalu kecil, hasil audit dicatat beserta keterbatasan sampelnya dan tidak dijadikan klaim kelayakan klinis maupun kepatuhan penuh.
+* **Bukti Pengujian Unit:** Logika perhitungan, penanganan kasus nol positif (`None` / `undefined_no_positive`), serta validasi masukan tidak sah terverifikasi melalui *unit test* pada `tests/test_fairness.py`.
+
+---
+
+## 3. Rancangan Lembar Persetujuan Mahasiswa `[DRAFT — OPSIONAL / BELUM UNTUK PRODUKSI]`
 
 > **Status Rancangan:** **DRAFT (Belum Aktif untuk Pengumpulan Data Nyata).** Saat ini sistem Mindly hanya beroperasi menggunakan data sintetis. Bagian bertanda `[ISI]` wajib ditetapkan oleh tim pengembang bersama dosen pengampu dan unit layanan konseling kampus sebelum lembar ini digunakan kepada responden manusia.
 

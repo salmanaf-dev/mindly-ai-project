@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import click
@@ -9,6 +10,20 @@ from app.config import ROOT, settings
 from app.database import close_db, init_db
 
 csrf = CSRFProtect()
+WIB = timezone(timedelta(hours=7))
+
+
+def format_wib(value: str | None) -> str:
+    """Konversi timestamp ISO UTC dari database ke format tampilan WIB (UTC+7)."""
+    if not value:
+        return "-"
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(WIB).strftime("%Y-%m-%d %H:%M:%S WIB")
+    except ValueError:
+        return value
 
 
 def create_app(test_config=None):
@@ -27,12 +42,13 @@ def create_app(test_config=None):
     Path(app.instance_path).mkdir(exist_ok=True)
     csrf.init_app(app)
     app.teardown_appcontext(close_db)
+    app.jinja_env.filters["wib"] = format_wib
 
     # Serving never trains. Successful artifacts are cached once per process/path.
     try:
         load_model(Path(app.config["MODEL_DIR"]).resolve())
     except ModelUnavailable:
-        pass  # Missing model keeps public pages available; screening returns503.
+        pass  # Missing model keeps public pages available; screening returns 503.
 
     from app.routes import auth, chatbot, counselor, pages, screening
 
