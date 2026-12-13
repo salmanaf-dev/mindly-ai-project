@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ind.classList.toggle("opacity-50", s > currentStep);
       dot.className =
         s <= currentStep
-          ? "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-terra-400 text-white shrink-0"
+          ? "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-sage-600 text-white shrink-0"
           : "step-dot w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-cream-200 text-ink-800 shrink-0";
     });
 
