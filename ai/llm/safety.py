@@ -4,7 +4,7 @@ import re
 
 from shared.features import FEATURE_NAMES
 
-DISCLAIMER = "Mindly Assistant memberi informasi umum, bukan diagnosis atau layanan konseling."
+DISCLAIMER = "Disclaimer: Mindly Assistant memberi informasi umum, bukan diagnosis atau layanan konseling."
 UNVERIFIED = "Informasi belum dapat diverifikasi dari sumber yang ditinjau. Hubungi layanan kampus."
 
 
@@ -62,3 +62,28 @@ def unsafe_claim(text):
             re.I,
         )
     )
+
+_GREETING_PATTERN = re.compile(
+    r"^(halo+|hai+|hi+|hello+|hey+|p+|permisi|assalamualaikum|assalamu'alaikum|"
+    r"selamat\s+(pagi|siang|sore|malam)|apa\s+kabar)[!.,?\s]*$",
+    re.IGNORECASE,
+)
+
+_THANKS_PATTERN = re.compile(
+    r"^(terima\s+kasih|makasih|thanks|thank\s+you|oke+|sip+|baik)[!.,?\s]*$",
+    re.IGNORECASE,
+)
+
+
+def greeting_reply(question: str) -> str | None:
+    cleaned = question.strip()
+    if _GREETING_PATTERN.match(cleaned):
+        return (
+            "Halo! Saya Mindly Assistant. Ada yang bisa dibantu?"
+        )
+    if _THANKS_PATTERN.match(cleaned):
+        return (
+            "Sama-sama! Jika ada informasi lain seputar layanan konseling UNP atau "
+            "edukasi kesejahteraan mahasiswa yang ingin ditanyakan, silakan tulis saja."
+        )
+    return None
