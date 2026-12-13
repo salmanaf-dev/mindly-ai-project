@@ -6,6 +6,21 @@
 
 ---
 
+## 1A. Batas Percakapan Mindly Assistant
+
+Mindly Assistant dapat melayani percakapan umum tanpa *knowledge base* yang cocok. Ini bukan
+klaim bahwa setiap jawaban akurat: model wajib menyatakan ketidakpastian alih-alih mengarang
+fakta, sumber, URL, kontak kampus, atau informasi terkini. Bila *knowledge base* publik yang
+ditinjau tersedia, jawaban memakai sumber tersebut dan menampilkan sitasi.
+
+Percakapan tidak menerima identitas mahasiswa, jawaban kuesioner, hasil *screening*, atau
+catatan konseling. Isi percakapan tidak disimpan. Guard tetap menolak diagnosis, label klinis,
+obat, pengganti konselor, dan klaim pemantauan darurat; pesan bahaya segera memberi arahan
+menghubungi layanan darurat setempat dan orang tepercaya. Prompt bukan jaminan nol halusinasi;
+uji keselamatan dan tinjauan manusia tetap diperlukan sebelum perluasan penggunaan.
+
+---
+
 ## 1. Kajian Kepatuhan Privasi (UU No. 27 Tahun 2022 & PP No. 33 Tahun 2026)
 
 Data skor risiko stres berkaitan langsung dengan kondisi kesehatan mental mahasiswa, sehingga dikategorikan sebagai **data pribadi yang bersifat spesifik** menurut **Pasal 4 ayat (2) huruf a UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)** dan wajib diproses dengan pengamanan serta akuntabilitas yang lebih ketat.

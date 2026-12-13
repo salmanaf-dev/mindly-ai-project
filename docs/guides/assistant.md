@@ -64,8 +64,9 @@ result = answer_question(
 )
 ```
 
-Returned dict has answer plus cited source URLs/titles/IDs. Missing index, weak/no
-retrieval, unavailable LLM or invented citation returns explicit unverifiable response.
+Returned dict has answer plus cited source URLs/titles/IDs when retrieval succeeds. Missing
+or weak retrieval uses LLM conversation mode without sources; unavailable LLM or invented
+citation returns an explicit safe response or a cited KB extract.
 No student state, session, questionnaire, result, identity or conversation history is passed.
 Only general public-topic question and reviewed public reference chunks may leave process
 after explicit LLM enablement. No input/output persistence or raw-body logging.
