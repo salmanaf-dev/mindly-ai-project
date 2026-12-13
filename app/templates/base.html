@@ -23,6 +23,8 @@
   <body
     class="bg-cream-100 text-ink-800 font-sans antialiased min-h-screen flex flex-col"
   >
-    {% block content %}{% endblock %} {% block chatbot %}{% endblock %}
+    <a class="skip-link" href="#main">Lewati navigasi</a>
+    <main id="main" class="flex flex-1 flex-col">{% block content %}{% endblock %}</main>
+    {% block chatbot %}{% endblock %}
   </body>
 </html>

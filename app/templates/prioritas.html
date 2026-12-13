@@ -10,20 +10,20 @@
   }
 </style>
 
-<!-- Sticky Navbar Konselorr -->
+<!-- Sticky Navbar Konselor -->
 <header class="sticky top-0 z-50 w-full bg-cream-100/95 backdrop-blur-md border-b border-cream-200/70">
-  <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-    <div class="text-xl font-bold tracking-tight text-ink-800 flex items-center gap-2.5">
-      <img src="{{ url_for('static', filename='img/mindly-logo.jpg') }}" alt="Logo Mindly" class="w-8 h-8 rounded-full object-cover border border-cream-200 shadow-xs" />
-      <span>Mindly</span>
-      <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-cream-200 text-ink-500 ml-0.5">
-        Konselor{% if session.get('username') %}: {{ session.get('username') }}{% endif %}
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2">
+    <div class="text-lg sm:text-xl font-bold tracking-tight text-ink-800 flex items-center gap-2 min-w-0">
+      <img src="{{ url_for('static', filename='img/mindly-logo.jpg') }}" alt="Logo Mindly" class="w-8 h-8 rounded-full object-cover border border-cream-200 shadow-xs shrink-0" />
+      <span class="shrink-0">Mindly</span>
+      <span class="text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full bg-cream-200 text-ink-500 truncate max-w-[115px] sm:max-w-none">
+        {% if session.get('username') %}{{ session.get('username') }}{% else %}Konselor{% endif %}
       </span>
     </div>
-    <div class="flex items-center">
+    <div class="flex items-center shrink-0">
       <form method="post" action="/logout" class="inline">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-        <button type="submit" style="background-color: #657f56; color: #ffffff;" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-xs hover:opacity-90 transition cursor-pointer">
+        <button type="submit" style="background-color: #657f56; color: #ffffff;" class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-xs hover:opacity-90 transition cursor-pointer whitespace-nowrap">
           Keluar
         </button>
       </form>
