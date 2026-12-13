@@ -1,5 +1,4 @@
 """Run Flask, initialize local storage, manage counselor accounts, or smoke-test."""
-
 import argparse
 import secrets
 from getpass import getpass

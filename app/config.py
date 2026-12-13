@@ -5,7 +5,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def settings():
+def load_env_file(path: Path) -> None:
+    """Load local KEY=VALUE settings without replacing inherited environment."""
+    if not path.is_file():
+        return
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.removeprefix("export ").strip()
+        if key and key.replace("_", "").isalnum():
+            os.environ.setdefault(key, value.strip().strip("\"'"))
+
+
+def settings(*, load_env=True):
+    if load_env:
+        load_env_file(ROOT / ".env")
     secret_file = ROOT / "instance" / "secret.key"
     return {
         "SECRET_KEY": os.environ.get("MINDLY_SECRET_KEY")
