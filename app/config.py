@@ -5,6 +5,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def server_port() -> int:
+    """Return a valid local HTTP port after the environment file is loaded."""
+    value = os.environ.get("MINDLY_PORT", "5000")
+    try:
+        port = int(value)
+    except (TypeError, ValueError):
+        raise ValueError("MINDLY_PORT harus berupa angka antara 1 dan 65535.") from None
+    if not 1 <= port <= 65535:
+        raise ValueError("MINDLY_PORT harus antara 1 dan 65535.")
+    return port
+
+
 def load_env_file(path: Path) -> None:
     """Load local KEY=VALUE settings without replacing inherited environment."""
     if not path.is_file():

@@ -26,7 +26,8 @@ rtk proxy .venv/Scripts/python.exe run.py --setup
 rtk proxy .venv/Scripts/python.exe run.py
 ```
 
-Buka http://127.0.0.1:5000. Jika Python3.12 sudah terdaftar pada launcher Windows,
+Buka http://127.0.0.1:5000. Ubah `MINDLY_PORT` pada `.env` untuk memakai port lain,
+misalnya `MINDLY_PORT=8000`. Jika Python3.12 sudah terdaftar pada launcher Windows,
 alternatif tanpa uv (launcher lokal sesi bootstrap belum mengenali versi ini):
 
 ```powershell
