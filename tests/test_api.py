@@ -2,11 +2,25 @@ import json
 
 import pytest
 
+from app.config import server_port
 from app.database import get_db
 
 
 def post(client, token, payload):
     return client.post("/screening", json=payload, headers={"X-CSRFToken": token()})
+
+
+@pytest.mark.parametrize("value,expected", [("5000", 5000), ("8000", 8000), ("65535", 65535)])
+def test_server_port(monkeypatch, value, expected):
+    monkeypatch.setenv("MINDLY_PORT", value)
+    assert server_port() == expected
+
+
+@pytest.mark.parametrize("value", ["invalid", "0", "65536"])
+def test_invalid_server_port(monkeypatch, value):
+    monkeypatch.setenv("MINDLY_PORT", value)
+    with pytest.raises(ValueError, match="MINDLY_PORT"):
+        server_port()
 
 
 @pytest.mark.parametrize("path", ["/", "/screening", "/login", "/health"])

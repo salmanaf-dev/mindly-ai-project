@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from werkzeug.security import generate_password_hash
 
 from app import create_app
-from app.config import ROOT
+from app.config import ROOT, server_port
 from app.database import init_db, upsert_counselor
 
 
@@ -78,6 +78,11 @@ if __name__ == "__main__":
     elif args.smoke_test:
         smoke_test()
     else:
-        create_app().run(host="127.0.0.1", port=5000, debug=False)
+        app = create_app()
+        try:
+            port = server_port()
+        except ValueError as error:
+            parser.error(str(error))
+        app.run(host="127.0.0.1", port=port, debug=False)
 else:
     app = create_app()
