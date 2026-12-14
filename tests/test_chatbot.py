@@ -28,6 +28,7 @@ def test_chatbot_page_and_api_use_local_rag(client, token, monkeypatch):
     response = client.get("/chatbot")
     assert response.status_code == 200
     assert b"RAG Aktif" in response.data
+    assert b"Saya ingin curhat" in response.data
     assert b"<form" not in response.data
     response = client.post(
         "/api/chatbot",
@@ -286,13 +287,18 @@ class StubClient:
         return self.answer
 
 
-def test_rag_disabled_uses_general_llm_mode(monkeypatch, records):
+def test_rag_disabled_uses_llm_mode(monkeypatch, records):
     monkeypatch.setenv("RAG_ENABLED", "false")
     client = StubClient("Halo dari model.")
     result = answer_question("Dukungan mahasiswa?", StubRetriever(records), client)
     assert result["sources"] == []
     assert result["answer"].startswith("Halo dari model.")
     assert client.calls == [("Dukungan mahasiswa?", "")]
+
+
+def test_system_prompt_requires_out_of_scope_fallback():
+    assert "Do not answer the off-topic request." in SYSTEM_PROMPT
+    assert "kesehatan mental" in SYSTEM_PROMPT
 
 
 @pytest.mark.parametrize(
@@ -344,7 +350,7 @@ def test_cited_answer_and_missing_retrieval(monkeypatch, records):
     assert "bukan diagnosis" in result["answer"]
     assert json.loads(client.calls[0][1])[0]["id"] == "S1"
     general = StubClient("Jawaban umum dari model.")
-    result = answer_question("Pertanyaan umum", StubRetriever([]), general)
+    result = answer_question("Aku stres menghadapi tugas kuliah", StubRetriever([]), general)
     assert result["sources"] == []
     assert result["answer"].startswith("Jawaban umum dari model.")
-    assert general.calls == [("Pertanyaan umum", "")]
+    assert general.calls == [("Aku stres menghadapi tugas kuliah", "")]

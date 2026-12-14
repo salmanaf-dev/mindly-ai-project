@@ -10,8 +10,8 @@ form memakai field `csrf_token`. Tidak ada pengecualian CSRF untuk JSON.
 |---|---|---|
 | GET | / | Landing, privasi, CTA |
 | GET | /screening | Form tiga bagian, consent dan token |
-| GET | /chatbot | Halaman percakapan informasi umum berbasis KB publik yang ditinjau |
-| POST | /api/chatbot | JSON `{"question":"..."}`; CSRF wajib; KB dipakai bila cocok dan respons bersitasi, selain itu LLM memberi percakapan umum tanpa sumber |
+| GET | /chatbot | Halaman dukungan mental wellbeing berbasis KB publik yang ditinjau |
+| POST | /api/chatbot | JSON `{"question":"..."}`; CSRF wajib; prompt membatasi jawaban pada curhatan, mental wellbeing, dan layanan dukungan kampus; KB dipakai bila cocok dan respons bersitasi |
 | POST | /screening | JSON atau form; validasi delapan fitur; inferensi; log minimal |
 | GET, POST | /login | Login konselor terprovisi; gagal 401, berhasil redirect 302 |
 | POST | /logout | Hapus sesi konselor; CSRF wajib; redirect 302 |
