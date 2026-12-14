@@ -1,27 +1,31 @@
-# L3 Logbook harian — template
+# L3 Logbook kegiatan
 
-Isi saat pekerjaan benar dilakukan. Jangan mengisi tanggal lampau atau commit yang tidak ada.
+Rekap ini memakai commit yang ada di riwayat Git. Kegiatan tanpa bukti commit, termasuk
+slide atau bagian bicara, ditandai belum tercatat; tidak diisi dengan dugaan.
 
-| Tanggal WIB | Anggota | Task ID | Pekerjaan selesai | Kendala | Rencana berikut | Bukti commit/tautan |
-|---|---|---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO | TODO | TODO |
-
-Semua lima anggota wajib mengisi setiap hari kerja. Status Kanban dan logbook harus konsisten.
+| Tanggal WIB | Anggota | Task/progres | Pekerjaan tercatat | Bukti commit |
+|---|---|---|---|---|
+| 5–14 Desember 2026 | Muhammad Salman Alfarisi | Inisialisasi/kontrak, integrasi chatbot, operasional aplikasi | Menyiapkan struktur proyek dan workflow; menyelaraskan kontrak; mengaktifkan chatbot RAG/LLM dengan guardrail; menambahkan konfigurasi `MINDLY_PORT`. | [`45ed8f7`](https://github.com/salmanaf-dev/mindly-ai-project/commit/45ed8f7), [`4c1b5e1`](https://github.com/salmanaf-dev/mindly-ai-project/commit/4c1b5e1), [`27619c8`](https://github.com/salmanaf-dev/mindly-ai-project/commit/27619c8), [`cff4431`](https://github.com/salmanaf-dev/mindly-ai-project/commit/cff4431) |
+| 6–13 Desember 2026 | Annisa Apriliyanty Balqis | DE-01, DE-02, DE-03; KB publik | Membuat dataset sintetis, validasi dan EDA; menambah sumber KB FAQ, kesejahteraan mental, dukungan mahasiswa, dan layanan konseling UNP. | [`ec9c080`](https://github.com/salmanaf-dev/mindly-ai-project/commit/ec9c080), [`d86b353`](https://github.com/salmanaf-dev/mindly-ai-project/commit/d86b353), [`4bb2cec`](https://github.com/salmanaf-dev/mindly-ai-project/commit/4bb2cec), [`c220cce`](https://github.com/salmanaf-dev/mindly-ai-project/commit/c220cce) |
+| 6–13 Desember 2026 | Firdaus Saputra | ME-01 s.d. ME-07; indeks RAG | Menyelesaikan pipeline eksperimen/evaluasi model dan visualisasi; menghasilkan indeks knowledge base lokal. | [`65e620d`](https://github.com/salmanaf-dev/mindly-ai-project/commit/65e620d), [`928a00a`](https://github.com/salmanaf-dev/mindly-ai-project/commit/928a00a), [`9a69b7f`](https://github.com/salmanaf-dev/mindly-ai-project/commit/9a69b7f) |
+| 6–13 Desember 2026 | Fajar Rizky Kurniawan | AE-01; aplikasi konselor/chatbot | Mengerjakan UI screening tiga langkah, autentikasi multi-konselor dan halaman prioritas, serta quick prompt dan fallback RAG chatbot. | [`a2914a0`](https://github.com/salmanaf-dev/mindly-ai-project/commit/a2914a0), [`e644e93`](https://github.com/salmanaf-dev/mindly-ai-project/commit/e644e93), [`607461a`](https://github.com/salmanaf-dev/mindly-ai-project/commit/607461a) |
+| 6–14 Desember 2026 | Najla Mutiara Thamrin | QA-01 s.d. QA-04 | Menambah audit fairness dan dokumen etika; mencatat hasil QA; menyusun checklist serta bukti screenshot pengujian. | [`a456405`](https://github.com/salmanaf-dev/mindly-ai-project/commit/a456405), [`c793ad6`](https://github.com/salmanaf-dev/mindly-ai-project/commit/c793ad6), [`89815d5`](https://github.com/salmanaf-dev/mindly-ai-project/commit/89815d5) |
 
 
 ---
 
-# Kontribusi anggota — template
+# Kontribusi anggota — bukti Git
 
 | Anggota | Kode/task | Commit/PR asli | Dokumentasi | Logbook | Slide/bagian bicara |
 |---|---|---|---|---|---|
-| Muhammad Salman Alfarisi | TODO | TODO | TODO | TODO | TODO |
-| Annisa Apriliyanty Balqis | TODO | TODO | TODO | TODO | TODO |
-| Firdaus Saputra | TODO | TODO | TODO | TODO | TODO |
-| Fajar Rizky Kurniawan | TODO | TODO | TODO | TODO | TODO |
-| Najla Mutiara Thamrin | TODO | TODO | TODO | TODO | TODO |
+| Muhammad Salman Alfarisi | Struktur proyek, kontrak, chatbot, konfigurasi runtime | `45ed8f7`, `4c1b5e1`, `27619c8`, `cff4431` | `docs/API.md`, `docs/ARCHITECTURE.md`, panduan asisten/development | Rekap 5–14 Desember di atas | Belum tercatat di Git |
+| Annisa Apriliyanty Balqis | DE-01–03, KB publik | `ec9c080`, `d86b353`, `4bb2cec`, `c220cce` | `data/README.md`, dokumen KB | Rekap 6–13 Desember di atas | Belum tercatat di Git |
+| Firdaus Saputra | ME-01–07, visualisasi, indeks RAG | `65e620d`, `928a00a`, `9a69b7f` | laporan eksperimen dan model card terkait | Bagian Model Engineer di bawah | Belum tercatat di Git |
+| Fajar Rizky Kurniawan | AE-01, UI, konselor, chatbot | `a2914a0`, `e644e93`, `607461a` | template, aset, dan skrip aplikasi terkait | Rekap 6–13 Desember di atas | Belum tercatat di Git |
+| Najla Mutiara Thamrin | QA-01–04, etika, bukti uji | `a456405`, `c793ad6`, `89815d5` | `docs/ETHICS.md`, laporan QA/etika | Bagian QA & Ethics di bawah | Belum tercatat di Git |
 
-Bootstrap dibantu AI bukan bukti kontribusi individu. Isi hanya pekerjaan nyata dengan verifikasi.
+Bootstrap atau checkpoint otomatis tidak dihitung sebagai kontribusi anggota. Ringkasan ini
+menunjukkan bukti teknis; kelengkapan slide dan bagian bicara perlu diisi setelah bukti tersedia.
 
 
 ---
