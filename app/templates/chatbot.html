@@ -85,7 +85,7 @@
       data-logo-url="{{ url_for('static', filename='img/mindly-logo.jpg') }}"
       class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4 sm:space-y-5 text-xs sm:text-sm leading-relaxed bg-cream-50/30"
     >
-      <!-- Bubble Sambutan Assistant + 3 Pertanyaan Umum -->
+      <!-- Greeting stays local; the shortcut starts an in-scope conversation. -->
       <div class="flex items-start gap-2.5">
         <img
           src="{{ url_for('static', filename='img/mindly-logo.jpg') }}"
@@ -102,6 +102,13 @@
             Jawaban memakai dokumen publik yang sudah ditinjau; bukan diagnosis
             atau pengganti konselor.
           </p>
+          <button
+            type="button"
+            class="quick-prompt-btn rounded-full border border-sage-300 bg-white px-3 py-1.5 text-xs font-semibold text-sage-700 transition hover:bg-sage-600 hover:text-white"
+            data-prompt="Saya sedang merasa tertekan dan ingin curhat."
+          >
+            Saya ingin curhat
+          </button>
         </div>
       </div>
     </div>

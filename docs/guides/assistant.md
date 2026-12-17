@@ -1,7 +1,8 @@
 # Optional Mindly Assistant foundation
 
 Classification is primary academic deliverable. GET /chatbot provides a public
-conversation UI and POST /api/chatbot answers general questions from reviewed local KB.
+wellbeing-support UI and POST /api/chatbot answers only curhatan, mental wellbeing, or
+reviewed campus-support questions.
 Existing screening runs with no LLM key and never imports assistant modules.
 No real provider call, medical source, approved knowledge document or clinical result
 is created by this refactor. Both features default **disabled**.
@@ -68,8 +69,10 @@ Returned dict has answer plus cited source URLs/titles/IDs when retrieval succee
 or weak retrieval uses LLM conversation mode without sources; unavailable LLM or invented
 citation returns an explicit safe response or a cited KB extract.
 No student state, session, questionnaire, result, identity or conversation history is passed.
-Only general public-topic question and reviewed public reference chunks may leave process
-after explicit LLM enablement. No input/output persistence or raw-body logging.
+The system prompt limits answers to wellbeing/support questions. It must decline unrelated
+social chat, romance questions, food recommendations, entertainment, and other out-of-scope
+requests, but may invite a user to describe the wellbeing impact of a relationship issue. No
+input/output persistence or raw-body logging.
 
 ## Safety boundary and remaining tasks
 
