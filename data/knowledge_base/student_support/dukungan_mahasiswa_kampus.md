@@ -1,16 +1,21 @@
-title: Dukungan Kemahasiswaan dan Pendampingan di Lingkungan UNP
+title: Dukungan Emosional dan Strategi Bertahan di Masa Kuliah
 review_status: approved
 privacy: public
 reviewed_by: Annisa Apriliyanty Balqis
-source: https://layananbk.unp.ac.id/
+source: https://github.com/salmanaf-dev/mindly-ai-project
 
-# Dukungan Mahasiswa di Lingkungan Kampus
+# Dukungan Sehari-hari untuk Mahasiswa
 
-## Jenis Dukungan yang Dapat Diakses
-Mahasiswa dapat memanfaatkan jalur pendampingan yang sesuai dengan kebutuhan masing-masing:
-- **Pendampingan Akademik dan Studi:** Untuk kendala kesulitan belajar, penurunan motivasi kuliah, manajemen waktu, stres ujian/tugas, atau kebingungan arah studi melalui konseling akademik.
-- **Pendampingan Pribadi, Karier, dan Sosial:** Untuk isu penyesuaian diri, dinamika pertemanan atau keluarga, perencanaan karier/penempatan, serta tantangan finansial melalui layanan konseling UNP.
-- **Informasi dan Asesmen Pendukung:** Melalui informasi layanan, bimbingan/konseling kelompok, konsultasi, serta Alat Ungkap Masalah (AUM) sesuai ketentuan di portal resmi.
+## Kamu Tidak Harus Menghadapi Semuanya Sendirian
+Menjalani masa kuliah sering kali membawa naik-turun emosi—mulai dari tekanan akademik, adaptasi lingkungan, urusan pertemanan, sampai rasa bingung soal masa depan. Kalau hari ini terasa berat, tidak apa-apa untuk melambat sejenak.
 
-## Rujukan Resmi
-Informasi dan pendaftaran layanan konseling tersedia di `https://layananbk.unp.ac.id/` pada hari Senin–Jumat pukul 08.00–16.30 WIB (online dan offline), dengan kontak resmi `0751 7058692` dan `layananbk@unp.ac.id` / `bk@unp.ac.id`.
+## Pilihan Dukungan yang Bisa Kamu Akses
+- **Bercerita ke support system terdekat:** Teman dekat, keluarga, atau kakak tingkat yang nyaman diajak bicara sering kali bisa membantu meringankan beban hanya dengan mendengarkan.
+- **Membangun rutinitas kecil bersama:** Belajar bareng (*study buddy*), olahraga santai, atau sekadar makan tepat waktu bersama teman bisa menjaga suasana hati tetap stabil.
+- **Menggunakan Mindly untuk refleksi cepat:** Kapan pun kamu butuh ruang untuk menuangkan isi kepala atau mencari cara menenangkan diri, kamu bisa ngobrol santai di sini.
+
+## Kapan Sebaiknya Mencari Bantuan Lebih Lanjut?
+Pertimbangkan untuk menghubungi tenaga profesional (psikolog, konselor, atau layanan kesehatan terdekat) jika:
+- Rasa sedih, cemas, atau hampa berlangsung terus-menerus selama lebih dari dua minggu.
+- Pola tidur dan nafsu makan berubah drastis hingga sulit beraktivitas.
+- Kamu merasa tidak mampu lagi mengendalikan emosi atau muncul keinginan menyakiti diri sendiri.
